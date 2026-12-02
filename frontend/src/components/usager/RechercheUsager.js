@@ -29,17 +29,22 @@ const RechercheUsager = () => {
         try {
             const recherche = encodeURIComponent(valeur.trim());
 
-            const url = critere === "nom"
-                ? `/usagers/nom/${recherche}`
-                : `/usagers/${recherche}`;
+            let url;
+
+            if (critere === "nom") {
+                url = `/usagers/nom/${recherche}`;
+            } else if (critere === "mobile") {
+                url = `/usagers/mobile/${recherche}`;
+            } else {
+                url = `/usagers/${recherche}`;
+            }
 
             const response = await instance.get(url);
 
-            // La recherche par nom retourne une liste.
-            // La recherche par identifiant retourne un seul usager.
-            const resultats = critere === "nom"
-                ? response.data
-                : [response.data];
+            // Seule la recherche par identifiant retourne un objet unique.
+            const resultats = critere === "id"
+                ? [response.data]
+                : response.data;
 
             setUsagers(resultats);
             setFeedbackFormulaire(
@@ -97,13 +102,16 @@ const RechercheUsager = () => {
                         >
                             <option value="nom">Nom</option>
                             <option value="id">Identifiant</option>
+                            <option value="mobile">Téléphone</option>
                         </select>
 
                         <div>
                             <label htmlFor="recherche-usager">
                                 {critere === "nom"
                                     ? "Nom : "
-                                    : "Identifiant : "}
+                                    : critere === "mobile"
+                                        ? "Téléphone : "
+                                        : "Identifiant : "}
                             </label>
 
                             <input

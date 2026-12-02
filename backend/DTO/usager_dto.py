@@ -33,10 +33,15 @@ class UsagerDTO(BaseModel):
     @field_validator("mobile")
     @classmethod
     def valider_mobile(cls, valeur):
-        chiffres = valeur.replace("-", "").replace(" ", "")
-        if len(chiffres) != 10:
-            raise ValueError("Le numéro de téléphone doit contenir 10 chiffres.")
-        return valeur
+        chiffres = valeur
+        # Retirer les caractères de présentation
+        for caractere in ["-", " ", "(", ")"]:
+            chiffres = chiffres.replace(caractere, "")
+        # Vérifier qu'il reste exactement 10 chiffres
+        if len(chiffres) != 10 or not chiffres.isascii() or not chiffres.isdigit():
+            raise ValueError('Le numéro de téléphone doit contenir 10 chiffres.')
+        # Conserver un format uniforme
+        return f"{chiffres[:3]} {chiffres[3:6]}-{chiffres[6:]}"
 
     def __init__(self, usager: Usager = None, **kwargs):
 
