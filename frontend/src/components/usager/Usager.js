@@ -1,22 +1,68 @@
+import { useState } from "react";
+import ModifierUsager from "./ModifierUsager";
+
 const Usager = ({ usager }) => {
+    const [usagerActuel, setUsagerActuel] = useState(usager);
+    const [modeEdition, setModeEdition] = useState(false);
+    const [messageSucces, setMessageSucces] = useState("");
+
+    const terminerModification = (usagerModifie) => {
+        setUsagerActuel(usagerModifie);
+        setModeEdition(false);
+        setMessageSucces("Les informations de l’usager ont été modifiées.");
+    };
+
     return (
         <div className="container-fonct">
-            <div className="header-fonct">
-                <h2>{usager.prenom} {usager.nom}</h2>
-            </div>
+            {modeEdition ? (
+                <ModifierUsager
+                    usager={usagerActuel}
+                    onEnregistrer={terminerModification}
+                    onAnnuler={() => setModeEdition(false)}
+                />
+            ) : (
+                <>
+                    <div className="header-fonct">
+                        <h2>
+                            {usagerActuel.prenom} {usagerActuel.nom}
+                        </h2>
+                    </div>
 
-            <div className="form-fonct">
-                <dl>
-                    <dt>Identifiant</dt>
-                    <dd>{usager.id_usager}</dd>
+                    <div className="form-fonct">
+                        <dl>
+                            <dt>Identifiant</dt>
+                            <dd>{usagerActuel.id_usager}</dd>
 
-                    <dt>Adresse</dt>
-                    <dd>{usager.adresse}</dd>
+                            <dt>Adresse</dt>
+                            <dd>{usagerActuel.adresse}</dd>
 
-                    <dt>Téléphone</dt>
-                    <dd>{usager.mobile}</dd>
-                </dl>
-            </div>
+                            <dt>Téléphone</dt>
+                            <dd>{usagerActuel.mobile}</dd>
+                        </dl>
+
+                        <div className="form-button">
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setMessageSucces("");
+                                    setModeEdition(true);
+                                }}
+                            >
+                                Modifier
+                            </button>
+                        </div>
+                    </div>
+
+                    {messageSucces && (
+                        <div
+                            className="feedbackFormulaire succes"
+                            role="status"
+                        >
+                            <p>{messageSucces}</p>
+                        </div>
+                    )}
+                </>
+            )}
         </div>
     );
 };

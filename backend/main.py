@@ -182,7 +182,7 @@ def read_item(nom: str, current_user: Annotated[User, Depends(get_current_user)]
     try:
         return get_usager_par_nom(nom)
     except ValueError as e:
-        return HTTPException(status_code=404, detail=str(e))
+        raise HTTPException(status_code=404, detail=str(e))
 
 
 # Get Usager par ID
@@ -191,7 +191,7 @@ def read_item(id_usager: UUID, current_user: Annotated[User, Depends(get_current
     try:
         return get_usager_par_id(id_usager)
     except ValueError as e:
-        return HTTPException(status_code=404, detail=str(e))
+        raise HTTPException(status_code=404, detail=str(e))
     
 
 # Get Usager par téléphone
@@ -200,7 +200,7 @@ def rechercher_usager_par_mobile(mobile: str, current_user: Annotated[User, Depe
     try:
         return get_usager_par_mobile(mobile)
     except ValueError as e:
-        return HTTPException(status_code=400, detail=str(e))
+        raise HTTPException(status_code=400, detail=str(e))
 
 
 # Modifier Usager
@@ -209,7 +209,7 @@ def read_item(usager: UsagerDTO, current_user: Annotated[User, Depends(get_curre
     try:
         return modifier_usager(usager)
     except ValueError as e:
-        return HTTPException(status_code=404, detail=str(e))
+        raise HTTPException(status_code=400, detail=str(e))
 
 
 # Supprimer Usager
