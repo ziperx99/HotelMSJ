@@ -19,6 +19,8 @@ const Menu = () => {
             <br />
             <Link to="/supprimerReservation">Supprimer Réservation</Link>
             <br />
+            <Link to="/rechercherUsager">Rechercher des usagers</Link>
+            <br />
             <Link to="/login">Connexion</Link>
             <br />
             <Link to="/login" onClick={logout}>Déconnexion</Link>
