@@ -111,9 +111,12 @@ def read_item(chambre: ChambreDTO, current_user: Annotated[User, Depends(get_cur
 @app.get("/chambres/{no_chambre}")
 def read_item(no_chambre: int, current_user: Annotated[User, Depends(get_current_user)]):
     try:
-        return get_chambre_par_numero(no_chambre)
+        chambre = get_chambre_par_numero(no_chambre)
+        if chambre is None:
+            raise HTTPException(status_code=404, detail="Aucune chambre trouvée pour ce numéro.")
+        return chambre
     except ValueError as e:
-        return HTTPException(status_code=404, detail=str(e))
+        raise HTTPException(status_code=404, detail=str(e)) from e
 
 # Modifier Chambre
 @app.post("/modifierChambre")
@@ -121,7 +124,7 @@ def read_item(chambre: ChambreDTO, current_user: Annotated[User, Depends(get_cur
     try:
         return modifier_chambre(chambre)
     except ValueError as e:
-        return HTTPException(status_code=404, detail=str(e))
+        raise HTTPException(status_code=404, detail=str(e)) from e
 
 # Supprimer Chambre
 @app.delete("/supprimerChambre/{id_chambre}")
