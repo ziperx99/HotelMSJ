@@ -14,7 +14,6 @@ from metier.usager_metier import (
     creer_usager, 
     get_usager_par_nom, 
     get_usager_par_id, 
-    get_usager_par_mobile,
     modifier_usager, 
     supprimer_usager
 )
@@ -112,9 +111,12 @@ def read_item(chambre: ChambreDTO, current_user: Annotated[User, Depends(get_cur
 @app.get("/chambres/{no_chambre}")
 def read_item(no_chambre: int, current_user: Annotated[User, Depends(get_current_user)]):
     try:
-        return get_chambre_par_numero(no_chambre)
+        chambre = get_chambre_par_numero(no_chambre)
+        if chambre is None:
+            raise HTTPException(status_code=404, detail="Aucune chambre trouvée pour ce numéro.")
+        return chambre
     except ValueError as e:
-        return HTTPException(status_code=404, detail=str(e))
+        raise HTTPException(status_code=404, detail=str(e)) from e
 
 # Modifier Chambre
 @app.post("/modifierChambre")
@@ -122,7 +124,7 @@ def read_item(chambre: ChambreDTO, current_user: Annotated[User, Depends(get_cur
     try:
         return modifier_chambre(chambre)
     except ValueError as e:
-        return HTTPException(status_code=404, detail=str(e))
+        raise HTTPException(status_code=404, detail=str(e)) from e
 
 # Supprimer Chambre
 @app.delete("/supprimerChambre/{id_chambre}")
@@ -182,7 +184,7 @@ def read_item(nom: str, current_user: Annotated[User, Depends(get_current_user)]
     try:
         return get_usager_par_nom(nom)
     except ValueError as e:
-        raise HTTPException(status_code=404, detail=str(e))
+        return HTTPException(status_code=404, detail=str(e))
 
 
 # Get Usager par ID
@@ -191,16 +193,7 @@ def read_item(id_usager: UUID, current_user: Annotated[User, Depends(get_current
     try:
         return get_usager_par_id(id_usager)
     except ValueError as e:
-        raise HTTPException(status_code=404, detail=str(e))
-    
-
-# Get Usager par téléphone
-@app.get("/usagers/mobile/{mobile}")
-def rechercher_usager_par_mobile(mobile: str, current_user: Annotated[User, Depends(get_current_user)]):
-    try:
-        return get_usager_par_mobile(mobile)
-    except ValueError as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        return HTTPException(status_code=404, detail=str(e))
 
 
 # Modifier Usager
@@ -209,7 +202,7 @@ def read_item(usager: UsagerDTO, current_user: Annotated[User, Depends(get_curre
     try:
         return modifier_usager(usager)
     except ValueError as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        return HTTPException(status_code=404, detail=str(e))
 
 
 # Supprimer Usager
