@@ -9,8 +9,6 @@ const Menu = () => {
         <>
             <Link to="/chambre">Chambre</Link>
             <br />
-            <Link to="/client">Client</Link>
-            <br />
             <Link to="/admin">Administration</Link>
             <br />
             <Link to="/rechercherReservation">Rechercher Réservations</Link>
