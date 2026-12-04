@@ -1,0 +1,159 @@
+.page-chambres {
+    box-sizing: border-box;
+    width: min(100% - 2rem, 44rem);
+    margin: 0 auto 3rem;
+    color: #29232e;
+}
+
+.page-chambres .chambre-carte {
+    padding: clamp(1rem, 4vw, 1.75rem);
+    border: 1px solid #ded1e4;
+    border-radius: 1rem;
+    background: #fff;
+    box-shadow: 0 6px 20px #3921420d;
+}
+
+.page-chambres .chambre-recherche {
+    background: #f7f1f9;
+}
+
+.page-chambres h1,
+.page-chambres h2 {
+    margin: 0 0 1rem;
+    color: #45274f;
+    line-height: 1.2;
+}
+
+.page-chambres h1 {
+    font-size: clamp(1.55rem, 5vw, 2rem);
+}
+
+.page-chambres label,
+.page-chambres legend {
+    font-weight: 600;
+}
+
+.page-chambres .chambre-champ-recherche {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 0.45rem;
+}
+
+.page-chambres input[type="text"],
+.page-chambres input:not([type]),
+.page-chambres textarea {
+    box-sizing: border-box;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid #a48bae;
+    border-radius: 0.5rem;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+}
+
+.page-chambres .chambre-champ-recherche input {
+    flex: 1 1 10rem;
+    min-width: 0;
+}
+
+.page-chambres button {
+    padding: 0.65rem 0.95rem;
+    border: 1px solid #5b3568;
+    border-radius: 0.5rem;
+    background: #5b3568;
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.page-chambres button:hover:not(:disabled) {
+    background: #45274f;
+}
+
+.page-chambres button:disabled {
+    opacity: 0.65;
+    cursor: default;
+}
+
+.page-chambres :is(button, input, textarea):focus-visible {
+    outline: 2px solid #5b3568;
+    outline-offset: 3px;
+}
+
+.page-chambres .chambre-resultat {
+    margin-top: 1rem;
+}
+
+.page-chambres .chambre-resultat dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: 0.75rem;
+    margin: 0 0 1.25rem;
+}
+
+.page-chambres .chambre-detail {
+    min-width: 0;
+    padding: 0.75rem;
+    border-radius: 0.55rem;
+    background: #f7f1f9;
+}
+
+.page-chambres .chambre-notes {
+    grid-column: 1 / -1;
+}
+
+.page-chambres dt {
+    color: #5b4664;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.page-chambres dd {
+    margin: 0.3rem 0 0;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.page-chambres .chambre-disponibilite {
+    display: inline-block;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    background: #f5e5e9;
+    color: #7c2945;
+    font-weight: 600;
+}
+
+.page-chambres .chambre-disponibilite.est-disponible {
+    background: #e4f4eb;
+    color: #1c603e;
+}
+
+.page-chambres fieldset {
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid #ded1e4;
+    border-radius: 0.75rem;
+}
+
+.page-chambres fieldset :is(input:not([type]), textarea) {
+    display: block;
+    width: 100%;
+    margin-top: 0.4rem;
+}
+
+.page-chambres textarea {
+    min-height: 5rem;
+    resize: vertical;
+}
+
+.page-chambres button.chambre-secondaire {
+    background: #fff;
+    color: #5b3568;
+}
+
+.page-chambres button.chambre-secondaire:hover:not(:disabled) {
+    background: #f7f1f9;
+}
+
