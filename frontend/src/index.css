@@ -97,10 +97,3 @@ code {
   border: 2px solid #29232e;
   overflow: hidden;
 }
-/* Aligne les formulaires principaux sous la navigation. */
-main > .container-fonct,
-main > .feedbackFormulaire {
-  margin-inline: auto;
-  max-width: calc(100% - 20px);
-  box-sizing: border-box;
-}
