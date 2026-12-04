@@ -2,7 +2,6 @@ import { Link, NavLink, Outlet } from "react-router-dom";
 
 const liens = [
     { chemin: "/chambre", libelle: "Chambres" },
-    { chemin: "/client", libelle: "Clients" },
     { chemin: "/admin", libelle: "Administration" },
     { chemin: "/rechercherReservation", libelle: "Rechercher des réservations" },
     { chemin: "/creerReservation", libelle: "Créer une réservation" },
