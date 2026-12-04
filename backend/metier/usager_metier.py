@@ -1,6 +1,6 @@
 # Modules et librairies
 from uuid import uuid4
-from sqlalchemy import create_engine, select
+from sqlalchemy import create_engine, select, func
 from sqlalchemy.exc import InterfaceError, SQLAlchemyError
 from sqlalchemy.orm import Session
 from DTO.usager_dto import UsagerDTO
@@ -92,6 +92,7 @@ def get_usager_par_id(id_usager):
         print(f"Une erreur est survenue avec la base de données : {e}")    
         raise e  
 
+
 def get_usager_par_nom(nom: str):
     
     # Vérifie qu'un nom a été donné. On refuse None, un chaîne vide ou juste des espaces
@@ -123,6 +124,34 @@ def get_usager_par_nom(nom: str):
         print(f"Une erreur est survenue avec la base de données : {e}")
         raise e
     
+
+# Ajout d'une fonction pour rechercher un usager par son numéro de téléphone pour répondre au besoin sur le site Web.    
+def get_usager_par_mobile(mobile: str):
+
+    if mobile is None or mobile.strip() == "":
+        raise ValueError("Le numéro de téléphone doit exister.")
+
+    chiffres = (mobile.replace("-", "").replace(" ", "").replace("(", "").replace(")", ""))
+
+    if len(chiffres) != 10 or not chiffres.isdigit():
+        raise ValueError("Le numéro de téléphone doit contenir 10 chiffres.")
+
+    try:
+        with Session(engine) as session:
+            # Retirer les espaces, les tirets et les parenthères des numéros enregistrés
+            mobile_normalise = Usager.mobile
+            for caractere in ["-", " ", "(", ")"]:mobile_normalise = func.replace(mobile_normalise, caractere, "")
+
+            stmt = select(Usager).where(mobile_normalise == chiffres)
+            usagers = session.execute(stmt).scalars().all()
+
+            if len(usagers) == 0:
+                raise ValueError("Aucun usager trouvé avec ce numéro de téléphone.")
+
+            return [UsagerDTO(usager) for usager in usagers]
+
+    except SQLAlchemyError:
+        raise
 
 
 def modifier_usager(usager: UsagerDTO):

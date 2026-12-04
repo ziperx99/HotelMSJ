@@ -6,6 +6,7 @@ import Admin from "./components/admin/admin";
 import Menu from "./components/menu/menu";
 import Chambre from "./components/chambre/Chambre";
 import Login from "./components/login/Login";
+import RechercheUsager from "./components/usager/RechercheUsager";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import logo from "./hotel_logo2.png";
 
@@ -23,6 +24,7 @@ function App() {
               <Route path="/chambre" element={<Chambre />} />
               <Route path="/client" element={<Client />} />
               <Route path="/admin" element={<Admin />} />
+              <Route path="/rechercherUsager" element={<RechercheUsager />} />
             </Route>
           </Routes>
       </BrowserRouter>
