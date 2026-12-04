@@ -29,11 +29,7 @@ const ModifierUsager = ({ usager, onEnregistrer, onAnnuler }) => {
         };
 
         try {
-            const response = await instance.post(
-                "/modifierUsager",
-                usagerModifie
-            );
-
+            const response = await instance.post("/modifierUsager", usagerModifie);
             onEnregistrer(response.data);
         } catch (error) {
             const detail = error.response?.data?.detail;
@@ -61,94 +57,47 @@ const ModifierUsager = ({ usager, onEnregistrer, onAnnuler }) => {
             <div className="header-fonct">
                 <h2>Modifier un usager</h2>
             </div>
-
             <div className="form-fonct">
                 <form onSubmit={modifierUsager}>
                     <fieldset disabled={enregistrement}>
                         <legend>Informations de l’usager</legend>
-
                         <div>
                             <label htmlFor={`${prefixe}-prenom`}>
                                 Prénom :
                             </label>
-                            <input
-                                type="text"
-                                id={`${prefixe}-prenom`}
-                                value={prenom}
-                                onChange={(e) => setPrenom(e.target.value)}
-                                maxLength={50}
-                                required
-                            />
+                            <input type="text" id={`${prefixe}-prenom`} value={prenom} onChange={(e) => setPrenom(e.target.value)} maxLength={50} required/>
                         </div>
-
                         <div>
                             <label htmlFor={`${prefixe}-nom`}>
                                 Nom :
                             </label>
-                            <input
-                                type="text"
-                                id={`${prefixe}-nom`}
-                                value={nom}
-                                onChange={(e) => setNom(e.target.value)}
-                                maxLength={50}
-                                required
-                            />
+                            <input type="text" id={`${prefixe}-nom`} value={nom} onChange={(e) => setNom(e.target.value)} maxLength={50} required/>
                         </div>
-
                         <div>
                             <label htmlFor={`${prefixe}-adresse`}>
                                 Adresse :
                             </label>
-                            <input
-                                type="text"
-                                id={`${prefixe}-adresse`}
-                                value={adresse}
-                                onChange={(e) => setAdresse(e.target.value)}
-                                maxLength={100}
-                                required
-                            />
+                            <input type="text" id={`${prefixe}-adresse`} value={adresse} onChange={(e) => setAdresse(e.target.value)} maxLength={100} required/>
                         </div>
-
                         <div>
                             <label htmlFor={`${prefixe}-mobile`}>
                                 Téléphone :
                             </label>
-                            <input
-                                type="tel"
-                                id={`${prefixe}-mobile`}
-                                value={mobile}
-                                onChange={(e) => setMobile(e.target.value)}
-                                placeholder="514 123-7548"
-                                maxLength={15}
-                                required
-                            />
+                            <input type="tel" id={`${prefixe}-mobile`} value={mobile} onChange={(e) => setMobile(e.target.value)} placeholder="514 123-7548" maxLength={15} required/>
                         </div>
-
                         <div>
                             <label htmlFor={`${prefixe}-motdepasse`}>
                                 Nouveau mot de passe :
                             </label>
-                            <input
-                                type="password"
-                                id={`${prefixe}-motdepasse`}
-                                value={motDePasse}
-                                onChange={(e) => setMotDePasse(e.target.value)}
-                                maxLength={60}
-                                autoComplete="new-password"
-                                aria-describedby={`${prefixe}-aide`}
-                            />
+                            <input type="password" id={`${prefixe}-motdepasse`} value={motDePasse} onChange={(e) => setMotDePasse(e.target.value)} maxLength={60} autoComplete="new-password" aria-describedby={`${prefixe}-aide`}/>
                             <p id={`${prefixe}-aide`}>
                                 Laisser vide pour conserver le mot de passe actuel.
                             </p>
                         </div>
-
                         <div className="form-button">
                             <button type="submit">
-                                {enregistrement
-                                    ? "Enregistrement..."
-                                    : "Enregistrer"}
+                                {enregistrement ? "Enregistrement..." : "Enregistrer"}
                             </button>
-
                             <button type="button" onClick={onAnnuler}>
                                 Annuler
                             </button>

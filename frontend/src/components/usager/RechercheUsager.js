@@ -42,14 +42,10 @@ const RechercheUsager = () => {
             const response = await instance.get(url);
 
             // Seule la recherche par identifiant retourne un objet unique.
-            const resultats = critere === "id"
-                ? [response.data]
-                : response.data;
+            const resultats = critere === "id" ? [response.data] : response.data;
 
             setUsagers(resultats);
-            setFeedbackFormulaire(
-                `${resultats.length} résultat(s) trouvé(s).`
-            );
+            setFeedbackFormulaire( `${resultats.length} résultat(s) trouvé(s).`);
         } catch (error) {
             const detail = error.response?.data?.detail;
             let messageErreur = "Impossible de rechercher les usagers.";
@@ -84,56 +80,27 @@ const RechercheUsager = () => {
                 <div className="header-fonct">
                     <h1>Rechercher un usager</h1>
                 </div>
-
                 <div className="form-fonct">
                     <form onSubmit={rechercherUsagers}>
                         <label htmlFor="critere-usager">
                             Rechercher par : 
                         </label>
-
-                        <select
-                            id="critere-usager"
-                            value={critere}
-                            disabled={chargement}
-                            onChange={(e) => {
-                                setCritere(e.target.value);
-                                effacerRecherche();
-                            }}
-                        >
+                        <select id="critere-usager" value={critere} disabled={chargement} onChange={(e) => {setCritere(e.target.value); effacerRecherche();}}>
                             <option value="nom">Nom</option>
                             <option value="id">Identifiant</option>
                             <option value="mobile">Téléphone</option>
                         </select>
-
                         <div>
                             <label htmlFor="recherche-usager">
-                                {critere === "nom"
-                                    ? "Nom : "
-                                    : critere === "mobile"
-                                        ? "Téléphone : "
-                                        : "Identifiant : "}
+                                {critere === "nom" ? "Nom : " : critere === "mobile" ? "Téléphone : " : "Identifiant : "}
                             </label>
-
-                            <input
-                                type="text"
-                                id="recherche-usager"
-                                value={valeur}
-                                onChange={(e) => setValeur(e.target.value)}
-                                disabled={chargement}
-                                required
-                            />
+                            <input type="text" id="recherche-usager" value={valeur} onChange={(e) => setValeur(e.target.value)} disabled={chargement}required/>
                         </div>
-
                         <div className="form-button">
                             <button type="submit" disabled={chargement}>
                                 {chargement ? "Recherche..." : "Rechercher"}
                             </button>
-
-                            <button
-                                type="button"
-                                onClick={effacerRecherche}
-                                disabled={chargement}
-                            >
+                            <button type="button" onClick={effacerRecherche} disabled={chargement}>
                                 Effacer
                             </button>
                         </div>
@@ -142,12 +109,7 @@ const RechercheUsager = () => {
             </div>
 
             {feedbackFormulaire && (
-                <div
-                    className={`feedbackFormulaire ${
-                        erreur ? "erreur" : "succes"
-                    }`}
-                    role={erreur ? "alert" : "status"}
-                >
+                <div className={`feedbackFormulaire ${erreur ? "erreur" : "succes"}`} role={erreur ? "alert" : "status"}>
                     <p>{feedbackFormulaire}</p>
                 </div>
             )}

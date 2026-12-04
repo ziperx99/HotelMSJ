@@ -15,8 +15,7 @@ const Usager = ({ usager }) => {
     return (
         <div className="container-fonct">
             {modeEdition ? (
-                <ModifierUsager
-                    usager={usagerActuel}
+                <ModifierUsager usager={usagerActuel}
                     onEnregistrer={terminerModification}
                     onAnnuler={() => setModeEdition(false)}
                 />
@@ -27,37 +26,23 @@ const Usager = ({ usager }) => {
                             {usagerActuel.prenom} {usagerActuel.nom}
                         </h2>
                     </div>
-
                     <div className="form-fonct">
                         <dl>
                             <dt>Identifiant</dt>
                             <dd>{usagerActuel.id_usager}</dd>
-
                             <dt>Adresse</dt>
                             <dd>{usagerActuel.adresse}</dd>
-
                             <dt>Téléphone</dt>
                             <dd>{usagerActuel.mobile}</dd>
                         </dl>
-
                         <div className="form-button">
-                            <button
-                                type="button"
-                                onClick={() => {
-                                    setMessageSucces("");
-                                    setModeEdition(true);
-                                }}
-                            >
+                            <button type="button" onClick={() => {setMessageSucces(""); setModeEdition(true);}}>
                                 Modifier
                             </button>
                         </div>
                     </div>
-
                     {messageSucces && (
-                        <div
-                            className="feedbackFormulaire succes"
-                            role="status"
-                        >
+                        <div className="feedbackFormulaire succes" role="status">
                             <p>{messageSucces}</p>
                         </div>
                     )}
