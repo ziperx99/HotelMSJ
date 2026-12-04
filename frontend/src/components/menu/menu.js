@@ -1,13 +1,14 @@
 import { Link, NavLink, Outlet } from "react-router-dom";
+import logo from "../../assets/MJSHotelLogo.png";
+import "./menu.css";
 
 const liens = [
+    { chemin: "/gestion", libelle: "Accueil" },
     { chemin: "/chambre", libelle: "Chambres" },
-    { chemin: "/admin", libelle: "Administration" },
     { chemin: "/rechercherReservation", libelle: "Rechercher des réservations" },
     { chemin: "/creerReservation", libelle: "Créer une réservation" },
     { chemin: "/supprimerReservation", libelle: "Supprimer une réservation" },
     { chemin: "/rechercherUsager", libelle: "Rechercher des usagers" },
-    { chemin: "/login", libelle: "Connexion" }
 ];
 
 const styleNavigation = {
@@ -47,7 +48,13 @@ const Menu = () => {
     };
 
     return (
-        <>
+        <div className="site-gestion">
+            <header className="entete-site">
+                <Link to="/gestion" aria-label="Accueil de gestion">
+                    <img src={logo} alt="Hotel MJS" className="logo-site"/>
+                </Link>
+            </header>
+
             <nav aria-label="Navigation principale" style={styleNavigation}>
                 <ul style={styleListe}>
                     {liens.map(({ chemin, libelle }) => (
@@ -57,17 +64,28 @@ const Menu = () => {
                             </NavLink>
                         </li>
                     ))}
+
                     <li>
-                        <Link to="/login" onClick={deconnecter} style={styleLien({ isActive: false })}>
+                        <Link
+                            to="/login"
+                            onClick={deconnecter}
+                            style={styleLien({ isActive: false })}
+                        >
                             Déconnexion
                         </Link>
                     </li>
                 </ul>
             </nav>
-            <main>
+
+            <main className="contenu-site">
                 <Outlet />
             </main>
-        </>
+
+            <footer className="pied-site">
+                <span>Hotel MJS</span>
+                <span>Interface de gestion de l’hôtel</span>
+            </footer>
+        </div>
     );
 };
 

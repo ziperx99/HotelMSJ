@@ -81,6 +81,10 @@ const RechercheUsager = () => {
                     <h1>Rechercher un usager</h1>
                 </div>
                 <div className="form-fonct">
+                    <p className="instruction-recherche">
+                        Pour modifier un usager, recherchez-le d’abord, puis cliquez
+                        sur « Modifier » dans sa fiche.
+                    </p>
                     <form onSubmit={rechercherUsagers}>
                     <table>
                         <tbody>

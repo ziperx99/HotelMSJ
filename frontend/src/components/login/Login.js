@@ -1,61 +1,127 @@
-import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import instance from "../../axiosConfig";
+import logo from "../../assets/Logo.png";
+import "./Login.css";
+import { useEffect, useRef, useState } from "react";
 
 
 const Login = () => {
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
     const navigate = useNavigate();
+    const [erreur, setErreur] = useState("");
+    const [chargement, setChargement] = useState(false);
+    const [transition, setTransition] = useState(false);
+    const minuterie = useRef(null);
 
-    const getToken = async () => {
+    useEffect(() => {
+        return () => clearTimeout(minuterie.current);
+    }, []);
+
+    const getToken = async (e) => {
+        e.preventDefault();
+        setErreur("");
+        setChargement(true);
+
         try {
-            const response = await instance.post(
-                "/token",
-                {
-                    username,
-                    password
-                },
-                {
-                    headers: { "Content-Type": "application/x-www-form-urlencoded" }
+            const formulaire = new URLSearchParams();
+            formulaire.set("username", username);
+            formulaire.set("password", password);
+
+            const response = await instance.post("/token", formulaire, {
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded"
                 }
-            );
+            });
 
             localStorage.setItem(
                 "AUTH_TOKEN",
                 `${response.data.token_type} ${response.data.access_token}`
             );
-            navigate("/rechercherReservation");
+
+            const reduireAnimations = window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            ).matches;
+
+            if (reduireAnimations) {
+                navigate("/gestion", { replace: true });
+            } else {
+                setTransition(true);
+
+                minuterie.current = setTimeout(() => {
+                    navigate("/gestion", { replace: true });
+                }, 850);
+            }
         } catch (error) {
-            console.log(error);
+            const detail = error.response?.data?.detail;
+
+            if (!error.response) {
+                setErreur("Impossible de joindre le serveur. Veuillez réessayer.");
+            } else if (typeof detail === "string") {
+                setErreur(
+                    detail === "Incorrect username or password"
+                        ? "Nom d’utilisateur ou mot de passe incorrect."
+                        : detail
+                );
+            } else if (Array.isArray(detail)) {
+                setErreur(detail.map((element) => element.msg).join(" "));
+            } else {
+                setErreur("La connexion a échoué. Veuillez réessayer.");
+            }
+        } finally {
+            setChargement(false);
         }
     };
 
     return (
-        <>
-            <div className="container-fonct">
-                <div className="header-fonct">
-                    <h1>Connexion</h1>
-                </div>
-                <div className="form-fonct">
-                    <table>
-                        <tbody>
-                            <tr>
-                                <td><label htmlFor="usager">Usager : </label></td>
-                                <td><input type="text" id="usager" value={username} onChange={(e) => setUsername(e.target.value)}/></td>
-                            </tr>
-                            <tr>
-                                <td><label htmlFor="motdepasse">Mot de passe : </label></td>
-                                <td><input type="password" id="motdepasse" value={password} onChange={(e) => setPassword(e.target.value)}/></td>
-                            </tr>
-                        </tbody>
-                    </table>
-                    <div className="form-button">
-                        <button onClick={getToken}>Se connecter</button>
+        <main className={`page-connexion ${ transition ? "connexion-transition" : "" }`} aria-busy={chargement || transition}>
+            <div className="connexion-ensemble">
+                <div className="connexion-logo-animation">
+                    <img src={logo} alt="Hotel MJS" className="connexion-logo"/>
+                    <div className="connexion-porte-ouverture" aria-hidden="true">
+                        <div className="connexion-porte" />
                     </div>
                 </div>
-            </div>    
-        </>
+                {transition && (
+                    <span className="connexion-statut" role="status">
+                        Connexion réussie. Ouverture de l’espace de gestion.
+                    </span>
+                )}
+                <section className="connexion-carte" aria-labelledby="titre-connexion">
+                    <div className="connexion-entete">
+                        <h1 id="titre-connexion">Connexion</h1>
+                        <p>Accédez à l’espace de gestion de l’hôtel.</p>
+                    </div>
+                    <form onSubmit={getToken} className="connexion-formulaire">
+                        <div className="connexion-champ">
+                            <label htmlFor="username">
+                                Nom d’utilisateur
+                            </label>
+                            <input type="text" id="username" value={username} onChange={(e) => setUsername(e.target.value)} autoComplete="username" disabled={chargement || transition} required/>
+                        </div>
+                        <div className="connexion-champ">
+                            <label htmlFor="password">
+                                Mot de passe
+                            </label>
+                            <input type="password" id="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" disabled={chargement || transition} required/>
+                        </div>
+
+                        {erreur && (
+                            <p className="connexion-erreur" role="alert">
+                                {erreur}
+                            </p>
+                        )}
+
+                        <button type="submit" disabled={chargement}>
+                            {chargement ? "Connexion..." : "Se connecter"}
+                        </button>
+                    </form>
+                </section>
+                <p className="connexion-mention">
+                    Hotel MJS — Espace réservé au personnel
+                </p>
+            </div>
+        </main>
     );
 };
 
