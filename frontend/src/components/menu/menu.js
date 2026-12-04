@@ -7,6 +7,7 @@ const liens = [
     { chemin: "/rechercherReservation", libelle: "Rechercher des réservations" },
     { chemin: "/creerReservation", libelle: "Créer une réservation" },
     { chemin: "/supprimerReservation", libelle: "Supprimer une réservation" },
+    { chemin: "/rechercherUsager", libelle: "Rechercher des usagers" },
     { chemin: "/login", libelle: "Connexion" }
 ];
 
