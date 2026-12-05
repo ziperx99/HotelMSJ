@@ -32,14 +32,17 @@ fake_users_db = {
           "username": "johndoe",
           "full_name": "John Doe",
           "email": "johndoe@example.com",
+          "password": "secret",
           "hashed_password": "fakehashedsecret"
      },
      "alice": {
           "username": "alice",
           "full_name": "Alice Wonderson",
           "email": "alice@example.com",
+          "password": "secret2",
           "hashed_password": "fakehashedsecret2"
      }
+    #  Utiliser les mots de passe réels (non hachés) pour se connecter au site web.
 }
 
 app = FastAPI()
@@ -57,15 +60,15 @@ oauth2_scheme = OAuth2PasswordBearer(tokenUrl="token")
 
 @app.post("/token")
 async def login(form_data: Annotated[OAuth2PasswordRequestForm, Depends()]):
-     user_dict = fake_users_db.get(form_data.username)
-     if not user_dict:
-          raise HTTPException(status_code=400, detail="Incorrect username or password")
-     user = UserInDB(**user_dict)
-     hashed_password = fake_hash_password(form_data.password)
-     if not hashed_password:
-          raise HTTPException(status_code=400, detail="Incorrect username or password")
+    user_dict = fake_users_db.get(form_data.username)
+    if not user_dict:
+        raise HTTPException(status_code=400, detail="Incorrect username or password")
+    user = UserInDB(**user_dict)
+    hashed_password = fake_hash_password(form_data.password)
+    if hashed_password != user.hashed_password:
+        raise HTTPException(status_code=400, detail="Incorrect username or password")
 
-     return {"access_token": user.username, "token_type": "bearer"}
+    return {"access_token": user.username, "token_type": "bearer"}
 
 def fake_hash_password(password:str):
      return "fakehashed" + password

@@ -105,7 +105,7 @@ const RechercheUsager = () => {
                             <tr>
                                 <td>
                                     <label htmlFor="recherche-usager">
-                                        {critere === "nom" ? "Nom :" : critere === "mobile" ? "Téléphone :" : "ID usager :"}
+                                        {critere === "nom" ? "Nom de famille :" : critere === "mobile" ? "Téléphone :" : "ID usager :"}
                                     </label>
                                 </td>
                                 <td>
