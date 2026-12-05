@@ -1,0 +1,210 @@
+.page-connexion {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    box-sizing: border-box;
+    padding: 32px 20px;
+    background-color: #FAF8F5;
+    color: #29232E;
+}
+
+.connexion-ensemble {
+    width: 100%;
+    max-width: 420px;
+}
+
+.connexion-logo-animation {
+    position: relative;
+    width: 140px;
+    max-width: 100%;
+    margin: 0 auto 24px;
+    transform-origin: 49% 74%;
+}
+
+.connexion-logo {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+}
+
+/* Position correspondant à la porte du PNG carré fourni. */
+.connexion-porte-ouverture {
+    position: absolute;
+    left: 42%;
+    top: 64%;
+    width: 14%;
+    height: 20%;
+
+    background-color: #FAF8F5;
+    perspective: 180px;
+}
+
+.connexion-porte {
+    width: 100%;
+    height: 100%;
+    background-color: #B82F45;
+    transform-origin: left center;
+    backface-visibility: hidden;
+}
+
+.connexion-transition .connexion-carte,
+.connexion-transition .connexion-mention {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 200ms ease;
+}
+
+.connexion-transition .connexion-porte {
+    animation: ouvrir-porte 450ms ease forwards;
+}
+
+.connexion-transition .connexion-logo-animation {
+    z-index: 1;
+    animation: avancer-logo 800ms ease-in forwards;
+}
+
+@keyframes ouvrir-porte {
+    from {
+        transform: rotateY(0deg);
+    }
+
+    to {
+        transform: rotateY(-105deg);
+    }
+}
+
+@keyframes avancer-logo {
+    0%,
+    35% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    75% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(3);
+        opacity: 0;
+    }
+}
+
+.connexion-statut {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .connexion-transition .connexion-porte,
+    .connexion-transition .connexion-logo-animation {
+        animation: none;
+    }
+
+    .connexion-transition .connexion-carte,
+    .connexion-transition .connexion-mention {
+        transition: none;
+    }
+}
+
+.connexion-carte {
+    overflow: hidden;
+    border: 1px solid #D9C8E1;
+    border-radius: 16px;
+    background-color: #EFE7F3;
+    box-shadow: 0 8px 24px rgba(53, 38, 42, 0.08);
+}
+
+.connexion-entete {
+    padding: 24px;
+    background-color: #5B3568;
+    color: white;
+}
+
+.connexion-entete h1 {
+    margin: 0 0 8px;
+    font-size: 1.8rem;
+}
+
+.connexion-entete p {
+    margin: 0;
+    line-height: 1.5;
+}
+
+.connexion-formulaire {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 28px;
+}
+
+.connexion-champ {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.connexion-champ label {
+    font-weight: 600;
+}
+
+.connexion-champ input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #A99BAD;
+    border-radius: 6px;
+    background-color: white;
+    color: #29232E;
+    font: inherit;
+}
+
+.connexion-champ input:focus-visible {
+    outline: 2px solid #5B3568;
+    outline-offset: 2px;
+}
+
+.connexion-formulaire button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    background-color: #B82F45;
+    color: white;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.connexion-formulaire button:hover:not(:disabled) {
+    background-color: #35262A;
+}
+
+.connexion-formulaire button:focus-visible {
+    outline: 2px solid #5B3568;
+    outline-offset: 3px;
+}
+
+.connexion-formulaire button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+.connexion-erreur {
+    margin: 0;
+    color: #9B2036;
+    line-height: 1.5;
+}
+
+.connexion-mention {
+    margin: 20px 0 0;
+    text-align: center;
+    color: #716B76;
+    font-size: 0.85rem;
+}
