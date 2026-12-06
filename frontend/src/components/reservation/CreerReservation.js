@@ -1,6 +1,5 @@
 import { useState } from "react";
 import instance from "../../axiosConfig";
-import withAuthentication from "../login/withAuthentication";
 
 const CreerReservation = () => {
 
@@ -103,6 +102,6 @@ const CreerReservation = () => {
     );
 };
 
-export default withAuthentication(CreerReservation);
+export default CreerReservation;
 
 

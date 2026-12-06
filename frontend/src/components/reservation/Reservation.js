@@ -1,8 +1,11 @@
 import { useState } from "react";
 import instance from "../../axiosConfig";
-import withAuthentication from "../login/withAuthentication";
 
 function Reservation({ reservation }) {
+  const estAdmin = localStorage.getItem("ADMIN") === "true";
+  const token = localStorage.getItem("AUTH_TOKEN");
+  const idUsagerConnecte = token?.split(" ")[1];
+
   const [isClientVisible, setIsClientVisible] = useState(false);
   const [isChambreVisible, setIsChambreVisible] = useState(false);
   const [modeEdition, setModeEdition] = useState(false);
@@ -28,12 +31,14 @@ function Reservation({ reservation }) {
             prix_jour: prixJour,
             info_reservation: infoReservation,
             usager: {
-              id_usager: idClient,
+              id_usager: estAdmin ? idClient : idUsagerConnecte,
               prenom: reservation.usager.prenom,
               nom: reservation.usager.nom,
               adresse: reservation.usager.adresse,
               mobile: reservation.usager.mobile,
-              mot_de_passe: reservation.usager.mot_de_passe
+              username: reservation.usager.username,
+              mot_de_passe: reservation.usager.mot_de_passe,
+              admin: reservation.usager.admin
             },
             chambre: {
               idChambre: reservation.chambre.idChambre,
@@ -187,10 +192,12 @@ function Reservation({ reservation }) {
                                 <td><label htmlFor="noChambre">Numéro de chambre:</label></td>
                                 <td><input type="number" id="noChambre" name="noChambre" value={noChambre} onChange={(e) => setNoChambre(e.target.value)} required></input></td>
                             </tr>
-                            <tr>
-                                <td><label htmlFor="id_usager">ID Usager:</label></td>
-                                <td><input type="text" id="id_usager" name="id_usager" value={idClient} onChange={(e) => setIdClient(e.target.value)} required></input></td>
-                            </tr>
+                            {estAdmin && (
+                              <tr>
+                                  <td><label htmlFor="id_usager">ID Usager:</label></td>
+                                  <td><input type="text" id="id_usager" name="id_usager" value={idClient} onChange={(e) => setIdClient(e.target.value)} required></input></td>
+                              </tr>
+                            )}
                             <tr>
                                 <td><label htmlFor="info_reservation">Informations réservation:</label></td>
                                 <td><textarea id="info_reservation" name="info_reservation" rows="4" cols="50" value={infoReservation} onChange={(e) => setInfoReservation(e.target.value)}></textarea></td>
@@ -215,4 +222,4 @@ function Reservation({ reservation }) {
   );
 }
 
-export default withAuthentication(Reservation);
+export default Reservation;

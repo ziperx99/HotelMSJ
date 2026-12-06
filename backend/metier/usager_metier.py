@@ -32,6 +32,15 @@ def creer_usager(usager: UsagerDTO):
         if usager.mobile is None or usager.mobile.strip() == "":
             raise ValueError("Le numéro de téléphone doit exister.")
 
+        if usager.username is None or usager.username.strip() == "":
+            raise ValueError("Le nom d'utilisateur doit exister.")
+
+        with Session(engine) as session:
+            stmt = select(Usager).where(Usager.username == usager.username)
+            if session.execute(stmt).scalar_one_or_none() is not None:
+                raise ValueError("Le nom d'utilisateur existe déjà.")
+            session.close()
+
         if usager.mot_de_passe is None or usager.mot_de_passe.strip() == "":
             raise ValueError("Le mot de passe doit exister.")
 
@@ -42,7 +51,9 @@ def creer_usager(usager: UsagerDTO):
                 nom=usager.nom,
                 adresse=usager.adresse,
                 mobile=usager.mobile,
-                mot_de_passe=usager.mot_de_passe
+                username=usager.username,
+                mot_de_passe=usager.mot_de_passe,
+                admin=0
             )
 
             session.add(nouvelUsager)
@@ -117,6 +128,31 @@ def get_usager_par_nom(nom: str):
                 resultats.append(UsagerDTO(usager))
             return resultats
         
+    except InterfaceError as e:
+        print(f"Erreur de connexion à la base de données. Vérifier l'URL du pilote de connexion.: {e}")     
+
+    except SQLAlchemyError as e:
+        print(f"Une erreur est survenue avec la base de données : {e}")
+        raise e
+
+def get_usager_par_username(username: str):
+    
+    # Vérifie qu'un username a été donné. On refuse None, un chaîne vide ou juste des espaces
+    if username is None or username.strip() == "":
+        raise ValueError("Le nom d'utilisateur doit exister.")
+    
+    try:
+        with Session(engine) as session:
+
+            stmt = select(Usager).where(Usager.username == username.strip())
+
+            usager = session.execute(stmt).scalar_one_or_none()
+
+            if usager is None:
+                return None
+
+            return UsagerDTO(usager)
+
     except InterfaceError as e:
         print(f"Erreur de connexion à la base de données. Vérifier l'URL du pilote de connexion.: {e}")     
 
