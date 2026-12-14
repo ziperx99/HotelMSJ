@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import withAuthentication from "../login/withAuthentication";
 import "./admin.css";
 
 const Admin = () => {
@@ -44,4 +43,4 @@ const Admin = () => {
     );
 };
 
-export default withAuthentication(Admin);
+export default Admin;

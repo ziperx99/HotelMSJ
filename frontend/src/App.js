@@ -1,49 +1,16 @@
-/* import RechercheReservation from "./components/reservation/RechercheReservation";
-import CreerReservation from "./components/reservation/CreerReservation";
-import SupprimerReservation from "./components/reservation/SupprimerReservation";
-import Admin from "./components/admin/admin";
-import Menu from "./components/menu/menu";
-import Chambre from "./components/chambre/Chambre";
-import Login from "./components/login/Login";
-import RechercheUsager from "./components/usager/RechercheUsager";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import logo from "./hotel_logo2.png";
-
-function App() {
-  return (    
-     <BrowserRouter>        
-        <ApplicationLogo/>
-        <br/>
-          <Routes>
-            <Route path="/" element={<Menu />} >
-              <Route path="/login" index element={<Login />} />
-              <Route path="/rechercherReservation" element={<RechercheReservation />} />
-              <Route path="/creerReservation" element={<CreerReservation />} />
-              <Route path="/supprimerReservation" element={<SupprimerReservation />} />
-              <Route path="/chambre" element={<Chambre />} />
-              <Route path="/admin" element={<Admin />} />
-              <Route path="/rechercherUsager" element={<RechercheUsager />} />
-            </Route>
-          </Routes>
-      </BrowserRouter>
-  );
-}
-
-function ApplicationLogo() {
-  return <img src={logo} alt="Logo de l'hotel" className="centre" />
-}
-
-export default App; */
-
 import RechercheReservation from "./components/reservation/RechercheReservation";
 import CreerReservation from "./components/reservation/CreerReservation";
 import SupprimerReservation from "./components/reservation/SupprimerReservation";
+import CreerReservationUtilisateur from "./components/reservation/CreerReservationUtilisateur";
+import RechercheReservationUtilisateur from "./components/reservation/RechercheReservationUtilisateur";
 import Admin from "./components/admin/admin";
 import Menu from "./components/menu/menu";
 import Chambre from "./components/chambre/Chambre";
 import Login from "./components/login/Login";
 import RechercheUsager from "./components/usager/RechercheUsager";
 import withAuthentication from "./components/login/withAuthentication";
+import MenuUtilisateur from "./components/menuUtilisateur/MenuUtilisateur";
+import InterfaceUtilisateur from "./components/interfaceUtilisateur/InterfaceUtilisateur";
 
 import {
     BrowserRouter,
@@ -53,8 +20,9 @@ import {
 } from "react-router-dom";
 
 
-// Protège toutes les pages regroupées sous le menu.
-const MenuAuthentifie = withAuthentication(Menu);
+// Protège toutes les pages regroupées sous les menus.
+const MenuAdminAuthentifie = withAuthentication(Menu, true);
+const MenuUtilisateurAuthentifie = withAuthentication(MenuUtilisateur, false);
 
 function App() {
     return (
@@ -70,8 +38,8 @@ function App() {
                 {/* Connexion sans le menu de gestion. */}
                 <Route path="/login" element={<Login />} />
 
-                {/* Pages accessibles après connexion, avec le menu commun. */}
-                <Route element={<MenuAuthentifie />}>
+                {/* Admin */}
+                <Route element={<MenuAdminAuthentifie />}>
                     <Route path="/gestion" element={<Admin />} />
 
                     <Route
@@ -100,6 +68,13 @@ function App() {
                         path="/rechercherUsager"
                         element={<RechercheUsager />}
                     />
+                </Route>
+
+                {/* Utilisateur */}
+                <Route element={<MenuUtilisateurAuthentifie />}>
+                    <Route path="/interfaceUtilisateur" element={<InterfaceUtilisateur />} />
+                    <Route path="/creerReservationUtilisateur" element={<CreerReservationUtilisateur />} />
+                    <Route path="/rechercherReservationUtilisateur" element={<RechercheReservationUtilisateur />} />
                 </Route>
 
                 {/* Adresse inconnue : retour à l’accueil. */}

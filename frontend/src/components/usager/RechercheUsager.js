@@ -1,6 +1,5 @@
 import { useState } from "react";
 import instance from "../../axiosConfig";
-import withAuthentication from "../login/withAuthentication";
 import ListeUsager from "./ListeUsager";
 
 const RechercheUsager = () => {
@@ -137,4 +136,4 @@ const RechercheUsager = () => {
     );
 };
 
-export default withAuthentication(RechercheUsager);
+export default RechercheUsager;

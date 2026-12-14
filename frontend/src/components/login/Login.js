@@ -39,17 +39,23 @@ const Login = () => {
                 `${response.data.token_type} ${response.data.access_token}`
             );
 
+            localStorage.setItem("ADMIN", String(response.data.admin));
+
+            const estAdmin = response.data.admin === true;
+
+            const redirectAdmin = estAdmin ? "/gestion" : "/interfaceUtilisateur";
+
             const reduireAnimations = window.matchMedia(
                 "(prefers-reduced-motion: reduce)"
             ).matches;
 
             if (reduireAnimations) {
-                navigate("/gestion", { replace: true });
+                navigate(redirectAdmin, { replace: true });
             } else {
                 setTransition(true);
 
                 minuterie.current = setTimeout(() => {
-                    navigate("/gestion", { replace: true });
+                    navigate(redirectAdmin, { replace: true });
                 }, 850);
             }
         } catch (error) {
@@ -84,7 +90,7 @@ const Login = () => {
                 </div>
                 {transition && (
                     <span className="connexion-statut" role="status">
-                        Connexion réussie. Ouverture de l’espace de gestion.
+                        Connexion réussie. Ouverture du site.
                     </span>
                 )}
                 <section className="connexion-carte" aria-labelledby="titre-connexion">
