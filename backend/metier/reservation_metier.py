@@ -178,7 +178,7 @@ def supprimer_reservation(id_reservation):
         raise
     
     
-def modifier_reservation(reservation: ReservationDTO):
+def modifier_reservation(reservation: ReservationDTO, id_client=None):
         
     try:
         
@@ -191,9 +191,15 @@ def modifier_reservation(reservation: ReservationDTO):
             )
             reservation_existante = session.execute(stmt).scalar_one_or_none()
 
-            # Vérifier que la réservation existe
             if reservation_existante is None:
                 raise ValueError("La réservation n'existe pas.")
+
+            # Vérifier que la réservation appartient au client connecté
+            if id_client is not None:
+                if reservation_existante.fk_id_usager != id_client:
+                    raise PermissionError(
+                        "Vous ne pouvez pas modifier la réservation d'un autre client."
+                    )
 
             # Mettre à jour les champs de la réservation existante avec les nouvelles valeurs
             reservation_existante.date_debut_reservation = reservation.date_debut_reservation
@@ -223,8 +229,8 @@ def modifier_reservation(reservation: ReservationDTO):
             # Modification du prix quotidien
             reservation_existante.prix_jour = reservation.prix_jour
 
-            # Modification de l'usager
-            if reservation.usager is not None:
+            # Seul un administrateur peut modifier le propriétaire
+            if id_client is None and reservation.usager is not None:
 
                 stmt_usager = select(Usager).where(Usager.id_usager == reservation.usager.id_usager)
                 nouvel_usager = session.execute(stmt_usager).scalar_one_or_none()
