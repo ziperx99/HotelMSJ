@@ -1,6 +1,5 @@
 import { useState } from "react";
 import instance from "../../axiosConfig";
-import withAuthentication from "../login/withAuthentication";
 import ListeUsager from "./ListeUsager";
 
 const RechercheUsager = () => {
@@ -81,21 +80,39 @@ const RechercheUsager = () => {
                     <h1>Rechercher un usager</h1>
                 </div>
                 <div className="form-fonct">
+                    <p className="instruction-recherche">
+                        Pour modifier un usager, recherchez-le d’abord, puis cliquez
+                        sur « Modifier » dans sa fiche.
+                    </p>
                     <form onSubmit={rechercherUsagers}>
-                        <label htmlFor="critere-usager">
-                            Rechercher par : 
-                        </label>
-                        <select id="critere-usager" value={critere} disabled={chargement} onChange={(e) => {setCritere(e.target.value); effacerRecherche();}}>
-                            <option value="nom">Nom</option>
-                            <option value="id">Identifiant</option>
-                            <option value="mobile">Téléphone</option>
-                        </select>
-                        <div>
-                            <label htmlFor="recherche-usager">
-                                {critere === "nom" ? "Nom : " : critere === "mobile" ? "Téléphone : " : "Identifiant : "}
-                            </label>
-                            <input type="text" id="recherche-usager" value={valeur} onChange={(e) => setValeur(e.target.value)} disabled={chargement}required/>
-                        </div>
+                    <table>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <label htmlFor="critere-usager">
+                                        Rechercher par :
+                                    </label>
+                                </td>
+                                <td>
+                                    <select id="critere-usager" value={critere} disabled={chargement} onChange={(e) => {setCritere(e.target.value); effacerRecherche();}}>
+                                        <option value="nom">Nom</option>
+                                        <option value="id">Identifiant</option>
+                                        <option value="mobile">Téléphone</option>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <label htmlFor="recherche-usager">
+                                        {critere === "nom" ? "Nom de famille :" : critere === "mobile" ? "Téléphone :" : "ID usager :"}
+                                    </label>
+                                </td>
+                                <td>
+                                    <input type={critere === "mobile" ? "tel" : "text"} id="recherche-usager" value={valeur} onChange={(e) => setValeur(e.target.value)} disabled={chargement} required/>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
                         <div className="form-button">
                             <button type="submit" disabled={chargement}>
                                 {chargement ? "Recherche..." : "Rechercher"}
@@ -119,4 +136,4 @@ const RechercheUsager = () => {
     );
 };
 
-export default withAuthentication(RechercheUsager);
+export default RechercheUsager;

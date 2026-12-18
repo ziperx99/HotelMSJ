@@ -14,7 +14,9 @@ class Usager(Base):
     nom: Mapped[str]
     adresse: Mapped[str]
     mobile: Mapped[str]
+    username: Mapped[str]
     mot_de_passe: Mapped[str]
+    admin: Mapped[bool]
 
     id_usager: Mapped[UUID] = mapped_column(primary_key=True)
 

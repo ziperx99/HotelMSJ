@@ -1,0 +1,54 @@
+.site-gestion {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: #FAF8F5;
+    color: #29232E;
+}
+
+.entete-site {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 24px 5%;
+    margin-bottom: 24px;
+    border-top: 17px solid #35262A;    /* Même couleur que le footer */
+    border-bottom: 10px solid #B82F45; /* Framboise des boutons */
+    background-color: #EFE7F3;
+}
+
+.logo-site {
+    display: block;
+    width: 300px;
+    max-width: 100%;
+    height: auto;
+}
+
+.titre-espace {
+    color: #5B3568;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.contenu-site {
+    flex: 1;
+    width: 100%;
+    max-width: 1200px;
+    box-sizing: border-box;
+    margin: 0 auto;
+    padding: 0 20px 32px;
+}
+
+.pied-site {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 20px 5%;
+    background-color: #35262A;
+    color: #FAF8F5;
+    font-size: 0.9rem;
+}

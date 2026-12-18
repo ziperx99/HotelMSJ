@@ -104,3 +104,12 @@ main > .feedbackFormulaire {
   max-width: calc(100% - 20px);
   box-sizing: border-box;
 }
+
+.instruction-recherche {
+    max-width: 340px;
+    margin: 0 0 16px;
+    padding: 0;
+    color: #716B76;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}

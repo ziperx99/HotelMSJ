@@ -1,7 +1,6 @@
 import { useState } from "react";
 import "./Chambre.css";
 import instance from "../../axiosConfig";
-import withAuthentication from "../login/withAuthentication";
 
 const numeroValide = (saisie) => /^\d+$/.test(saisie) && Number(saisie) <= 2147483647;
 
@@ -223,4 +222,4 @@ const Chambre = () => {
     );
 };
 
-export default withAuthentication(Chambre);
+export default Chambre;
