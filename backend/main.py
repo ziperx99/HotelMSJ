@@ -79,7 +79,7 @@ def read_item(chambre: ChambreDTO, current_user: Annotated[UsagerDTO, Depends(ge
     try:
         return creer_chambre(chambre)
     except ValueError as e:
-        return HTTPException(status_code=404, detail=str(e))
+        raise HTTPException(status_code=400, detail=str(e))
 
 # Get Chambre par numéro
 @app.get("/chambres/{no_chambre}")
@@ -106,7 +106,7 @@ def read_item(id_chambre: UUID, current_user: Annotated[UsagerDTO, Depends(get_c
     try:
         return supprimer_chambre(id_chambre)
     except ValueError as e:
-        return HTTPException(status_code=404, detail=str(e))
+        raise HTTPException(status_code=404, detail=str(e))
 
 # Créer Type Chambre
 @app.post("/creerTypeChambre")
@@ -114,7 +114,7 @@ def read_item(type: TypeChambreDTO, current_user: Annotated[UsagerDTO, Depends(g
     try:
         return creer_type_chambre(type)
     except ValueError as e:
-        return HTTPException(status_code=404, detail=str(e))
+        raise HTTPException(status_code=400, detail=str(e))
 
 # Rechercher Type Chambre
 @app.get("/rechercherTypeChambre/{id_type_chambre}")
@@ -122,7 +122,7 @@ def read_item(id_type_chambre: UUID, current_user: Annotated[UsagerDTO, Depends(
     try:
         return rechercher_type_chambre(id_type_chambre)
     except ValueError as e:
-            return HTTPException(status_code=404, detail=str(e))
+            raise HTTPException(status_code=404, detail=str(e))
 
 # Modifier Type Chambre
 @app.post("/modifierTypeChambre")
@@ -130,7 +130,7 @@ def read_item(type_chambre: TypeChambreDTO, current_user: Annotated[UsagerDTO, D
     try:
         return modifier_type_chambre(type_chambre)
     except ValueError as e:
-            return HTTPException(status_code=404, detail=str(e))
+            raise HTTPException(status_code=404, detail=str(e))
 
 # Supprimer Type Chambre
 @app.delete("/supprimerTypeChambre")
@@ -138,7 +138,7 @@ def read_item(id_type_chambre: UUID, current_user: Annotated[UsagerDTO, Depends(
     try: 
         return supprimer_type_chambre(id_type_chambre)
     except ValueError as e:
-        return HTTPException(status_code=404, detail=str(e))
+        raise HTTPException(status_code=404, detail=str(e))
 
     
 # -------------- SECTION USAGER ----------------
@@ -149,7 +149,7 @@ def read_item(usager: UsagerDTO, current_user: Annotated[UsagerDTO, Depends(get_
     try:
         return creer_usager(usager)
     except ValueError as e:
-        return HTTPException(status_code=404, detail=str(e))
+        raise HTTPException(status_code=400, detail=str(e))
 
 
 # Get Usager par Nom
@@ -194,7 +194,7 @@ def read_item(id_usager: UUID, current_user: Annotated[UsagerDTO, Depends(get_cu
     try:
         return supprimer_usager(id_usager)
     except ValueError as e:
-        return HTTPException(status_code=404, detail=str(e))
+        raise HTTPException(status_code=404, detail=str(e))
 
 
 # -------------- SECTION RÉSERVATION ----------------
@@ -213,7 +213,7 @@ def rechercher_reservation_api(critere: RechercherReservationDTO, current_user: 
      try:
           return rechercher_reservation(critere)
      except ValueError as e:
-             raise HTTPException(status_code=404, detail=str(e))
+             raise HTTPException(status_code=400, detail=str(e))
 
 # Modifier Réservation
 @app.post("/modifierReservation")
@@ -223,7 +223,7 @@ def modifier_reservation_api(reservation: ReservationDTO, current_user: Annotate
 
           return {"message": "Réservation modifiée avec succès."}
      except ValueError as e:
-          raise HTTPException(status_code=404, detail=str(e))
+          raise HTTPException(status_code=400, detail=str(e))
      
 # Supprimer Réservation
 @app.delete("/supprimerReservation/{id_reservation}")
