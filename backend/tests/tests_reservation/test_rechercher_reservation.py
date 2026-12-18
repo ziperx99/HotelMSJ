@@ -69,7 +69,7 @@ class TestRechercherReservation(unittest.TestCase):
                     id_reservation = uuid4(),
                     date_debut_reservation = datetime(2034, 9, 11),
                     date_fin_reservation = datetime(2034, 10, 30),
-                    prix_jour = 350,
+                    prix_jour = 250,
                     info_reservation = "Test création de réservation",
                     usager = usagerDB,
                     chambre = chambreDB
@@ -153,7 +153,7 @@ class TestRechercherReservation(unittest.TestCase):
                     id_reservation = uuid4(),
                     date_debut_reservation = datetime(2034, 9, 11),
                     date_fin_reservation = datetime(2034, 10, 30),
-                    prix_jour = 350,
+                    prix_jour = 250,
                     info_reservation = "Test création de réservation",
                     usager = usagerDB,
                     chambre = chambreDB
@@ -236,7 +236,7 @@ class TestRechercherReservation(unittest.TestCase):
                     id_reservation = uuid4(),
                     date_debut_reservation = datetime(2034, 9, 11),
                     date_fin_reservation = datetime(2034, 10, 30),
-                    prix_jour = 350,
+                    prix_jour = 250,
                     info_reservation = "Test création de réservation",
                     usager = usagerDB,
                     chambre = chambreDB
@@ -320,7 +320,7 @@ class TestRechercherReservation(unittest.TestCase):
                     id_reservation = uuid4(),
                     date_debut_reservation = datetime(2034, 9, 11),
                     date_fin_reservation = datetime(2034, 10, 30),
-                    prix_jour = 350,
+                    prix_jour = 250,
                     info_reservation = "Test création de réservation",
                     usager = usagerDB,
                     chambre = chambreDB
@@ -404,7 +404,7 @@ class TestRechercherReservation(unittest.TestCase):
                     id_reservation = uuid4(),
                     date_debut_reservation = datetime(2034, 9, 11),
                     date_fin_reservation = datetime(2034, 10, 30),
-                    prix_jour = 350,
+                    prix_jour = 250,
                     info_reservation = "Test création de réservation",
                     usager = usagerDB,
                     chambre = chambreDB
@@ -487,7 +487,7 @@ class TestRechercherReservation(unittest.TestCase):
                     id_reservation = uuid4(),
                     date_debut_reservation = datetime(2034, 9, 11),
                     date_fin_reservation = datetime(2034, 10, 30),
-                    prix_jour = 350,
+                    prix_jour = 250,
                     info_reservation = "Test création de réservation",
                     usager = usagerDB,
                     chambre = chambreDB

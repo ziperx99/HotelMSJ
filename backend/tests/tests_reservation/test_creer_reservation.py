@@ -69,7 +69,7 @@ class TestCreerReservation(unittest.TestCase):
                     id_reservation = uuid4(),
                     date_debut_reservation = datetime(2034, 9, 11),
                     date_fin_reservation = datetime(2034, 10, 30),
-                    prix_jour = 350,
+                    prix_jour = 250,
                     info_reservation = "Test création de réservation",
                     usager = usagerDB,
                     chambre = chambreDB
@@ -92,7 +92,7 @@ class TestCreerReservation(unittest.TestCase):
             )
 
             self.assertEqual(
-                reservationDTO.prix_jour, 350
+                reservationDTO.prix_jour, 250
             )
 
             self.assertEqual(
@@ -176,7 +176,7 @@ class TestCreerReservation(unittest.TestCase):
                     id_reservation = uuid4(),
                     date_debut_reservation = None,
                     date_fin_reservation = datetime.now(),
-                    prix_jour = 350,
+                    prix_jour = 250,
                     info_reservation = "Test création de réservation",
                     usager = usager,
                     chambre = chambre)
@@ -217,7 +217,7 @@ class TestCreerReservation(unittest.TestCase):
                     id_reservation = uuid4(),
                     date_debut_reservation = datetime.now(),
                     date_fin_reservation = None,
-                    prix_jour = 350,
+                    prix_jour = 250,
                     info_reservation = "Test création de réservation",
                     usager = usager,
                     chambre = chambre)
@@ -300,7 +300,7 @@ class TestCreerReservation(unittest.TestCase):
                     id_reservation = uuid4(),
                     date_debut_reservation = datetime(2034, 9, 11),
                     date_fin_reservation = datetime(2034, 10, 30),
-                    prix_jour = 350,
+                    prix_jour = 250,
                     info_reservation = datetime.now(),
                     usager = usager,
                     chambre = chambre)
@@ -331,7 +331,7 @@ class TestCreerReservation(unittest.TestCase):
                     id_reservation = uuid4(),
                     date_debut_reservation = datetime(2034, 9, 11),
                     date_fin_reservation = datetime(2034, 10, 30),
-                    prix_jour = 350,
+                    prix_jour = 250,
                     info_reservation = datetime.now(),
                     usager = None,
                     chambre = chambre)
@@ -372,7 +372,7 @@ class TestCreerReservation(unittest.TestCase):
                     id_reservation = uuid4(),
                     date_debut_reservation = datetime(2034, 10, 30),
                     date_fin_reservation = datetime(2034, 9, 11),
-                    prix_jour = 350,
+                    prix_jour = 250,
                     info_reservation = datetime.now(),
                     usager = usager,
                     chambre = chambre)
