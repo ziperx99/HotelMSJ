@@ -43,7 +43,7 @@ class UsagerDTO(BaseModel):
         if len(chiffres) != 10 or not chiffres.isascii() or not chiffres.isdigit():
             raise ValueError('Le numéro de téléphone doit contenir 10 chiffres.')
         # Conserver un format uniforme
-        return f"{chiffres[:3]} {chiffres[3:6]}-{chiffres[6:]}"
+        return f"{chiffres[:3]}-{chiffres[3:6]}-{chiffres[6:]}"
 
     def __init__(self, usager: Usager = None, **kwargs):
 

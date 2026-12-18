@@ -15,6 +15,7 @@ from DTO.usager_dto import UsagerDTO
 from metier.chambre_metier import creer_chambre
 from metier.reservation_metier import creer_reservation
 from metier.usager_metier import creer_usager
+from DTO.creer_reservation_dto import CreerReservationDTO
 
 
 # Configuration du moteur de base de données
@@ -28,7 +29,6 @@ engine = create_engine(
 class TestCreerReservation(unittest.TestCase):
 
     def test_creer_reservation(self):
-
         try:
 
             usager = Usager(
@@ -120,8 +120,6 @@ class TestCreerReservation(unittest.TestCase):
                 self.assertIsNotNone(reservationBD)
 
         finally:
-
-
             # Nettoyage de la BD
             with Session(engine) as session:
                 try:
@@ -142,7 +140,6 @@ class TestCreerReservation(unittest.TestCase):
                         session.commit()
 
     def test_creer_reservation_date_debut_vide(self):
-
         with self.assertRaises(ValidationError):
 
             usager = Usager(
@@ -182,7 +179,6 @@ class TestCreerReservation(unittest.TestCase):
             )
 
     def test_creer_reservation_date_fin_vide(self):
-    
         with self.assertRaises(ValidationError):
 
             usager = Usager(
@@ -223,7 +219,6 @@ class TestCreerReservation(unittest.TestCase):
 
 
     def test_creer_reservation_prix_jour_vide(self):
-    
         with self.assertRaises(ValidationError):
 
             usager = Usager(
@@ -263,7 +258,6 @@ class TestCreerReservation(unittest.TestCase):
             )
 
     def test_creer_reservation_info_reservation_mauvais_type(self):
-
         with self.assertRaises(ValidationError):
 
             usager = Usager(
@@ -304,7 +298,6 @@ class TestCreerReservation(unittest.TestCase):
 
 
     def test_creer_reservation_usager_vide(self):
-    
         with self.assertRaises(ValueError):
     
             typeChambre = TypeChambre(
@@ -335,7 +328,6 @@ class TestCreerReservation(unittest.TestCase):
             )
 
     def test_creer_reservation_date_debut_ulterieure(self):
-
         with self.assertRaises(ValueError):
 
             usager = Usager(
@@ -372,4 +364,38 @@ class TestCreerReservation(unittest.TestCase):
                     info_reservation = datetime.now(),
                     usager = usager,
                     chambre = chambre)
+            )
+    
+    def test_creer_reservation_chambre_inexistante(self):
+        with Session(engine) as session:
+
+            # Récupération d'un usager existant
+            usager = session.execute(select(Usager)).scalars().first()
+            self.assertIsNotNone(usager)
+
+            # Recherche d'un numéro de chambre inexistant
+            numeros = session.execute(select(Chambre.numero_chambre)).scalars().all()
+
+            numero_chambre = 9999
+
+            while numero_chambre in numeros:
+                numero_chambre -= 1
+
+            # Création d'une réservation avec une chambre inexistante
+            reservation = CreerReservationDTO(
+                date_debut_reservation = datetime(2034, 9, 11),
+                date_fin_reservation = datetime(2034, 9, 15),
+                prix_jour = 200,
+                info_reservation = "Test chambre inexistante",
+                id_usager = usager.id_usager,
+                numero_chambre = numero_chambre
+            )
+
+            # Vérification de l'erreur attendue
+            with self.assertRaises(ValueError) as contexte:
+                creer_reservation(reservation)
+
+            self.assertEqual(
+                str(contexte.exception),
+                "La chambre n'existe pas."
             )
