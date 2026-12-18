@@ -1,7 +1,7 @@
 import { useState } from "react";
 import ModifierUsager from "./ModifierUsager";
 
-const Usager = ({ usager }) => {
+const Usager = ({ usager, profilPersonnel = false }) => {
     const [usagerActuel, setUsagerActuel] = useState(usager);
     const [modeEdition, setModeEdition] = useState(false);
     const [messageSucces, setMessageSucces] = useState("");
@@ -9,13 +9,19 @@ const Usager = ({ usager }) => {
     const terminerModification = (usagerModifie) => {
         setUsagerActuel(usagerModifie);
         setModeEdition(false);
-        setMessageSucces("Les informations de l’usager ont été modifiées.");
+        setMessageSucces(
+            profilPersonnel
+                ? "Vos informations ont été modifiées avec succès."
+                : "Les informations de l’usager ont été modifiées."
+        );
     };
 
     return (
         <div className="container-fonct">
             {modeEdition ? (
-                <ModifierUsager usager={usagerActuel}
+                <ModifierUsager
+                    usager={usagerActuel}
+                    profilPersonnel={profilPersonnel}
                     onEnregistrer={terminerModification}
                     onAnnuler={() => setModeEdition(false)}
                 />
@@ -28,8 +34,15 @@ const Usager = ({ usager }) => {
                     </div>
                     <div className="form-fonct">
                         <dl>
-                            <dt>Identifiant</dt>
-                            <dd>{usagerActuel.id_usager}</dd>
+                            {!profilPersonnel && (
+                                <>
+                                    <dt>Identifiant</dt>
+                                    <dd>{usagerActuel.id_usager}</dd>
+                                </>
+                            )}
+
+                            <dt>Nom d'utilisateur</dt>
+                            <dd>{usagerActuel.username}</dd>
                             <dt>Adresse</dt>
                             <dd>{usagerActuel.adresse}</dd>
                             <dt>Téléphone</dt>

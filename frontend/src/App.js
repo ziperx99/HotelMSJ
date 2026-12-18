@@ -11,6 +11,7 @@ import RechercheUsager from "./components/usager/RechercheUsager";
 import withAuthentication from "./components/login/withAuthentication";
 import MenuUtilisateur from "./components/menuUtilisateur/MenuUtilisateur";
 import InterfaceUtilisateur from "./components/interfaceUtilisateur/InterfaceUtilisateur";
+import InformationsPersonnelles from "./components/usager/InformationsPersonnelles";
 
 import {
     BrowserRouter,
@@ -72,9 +73,27 @@ function App() {
 
                 {/* Utilisateur */}
                 <Route element={<MenuUtilisateurAuthentifie />}>
-                    <Route path="/interfaceUtilisateur" element={<InterfaceUtilisateur />} />
-                    <Route path="/creerReservationUtilisateur" element={<CreerReservationUtilisateur />} />
-                    <Route path="/rechercherReservationUtilisateur" element={<RechercheReservationUtilisateur />} />
+
+                    <Route
+                        path="/interfaceUtilisateur"
+                        element={<InterfaceUtilisateur />}
+                    />
+
+                    <Route
+                        path="/creerReservationUtilisateur"
+                        element={<CreerReservationUtilisateur />}
+                    />
+
+                    <Route
+                        path="/rechercherReservationUtilisateur"
+                        element={<RechercheReservationUtilisateur />}
+                    />
+
+                    <Route
+                        path="/informationsPersonnelles"
+                        element={<InformationsPersonnelles />}
+                    />
+
                 </Route>
 
                 {/* Adresse inconnue : retour à l’accueil. */}

@@ -61,3 +61,15 @@ class UsagerDTO(BaseModel):
 
         else:
             super().__init__(**kwargs)
+
+# DTO pour la modification des informations personnelles
+class ModifierProfilDTO(BaseModel):
+
+    prenom: str = Field(max_length=50)
+    nom: str = Field(max_length=50)
+    adresse: str = Field(max_length=100)
+    mobile: str = Field(max_length=15)
+    mot_de_passe: str | None = Field(default=None, max_length=60)
+
+    # Refuser les champs supplémentaires
+    model_config = {"extra": "forbid"}

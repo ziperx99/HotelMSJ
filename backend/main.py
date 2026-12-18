@@ -4,11 +4,12 @@ from fastapi import FastAPI, HTTPException, Depends, status
 from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
 from metier.chambre_metier import ChambreDTO, TypeChambreDTO, creer_chambre, get_chambre_par_numero, modifier_chambre, supprimer_chambre, creer_type_chambre, rechercher_type_chambre, modifier_type_chambre, supprimer_type_chambre
 from DTO.chambre_dto import TypeChambreDTO
-from DTO.usager_dto import UsagerDTO
+from DTO.usager_dto import UsagerDTO, ModifierProfilDTO
 from DTO.rechercher_reservation_dto import RechercherReservationDTO
 from DTO.creer_reservation_dto import CreerReservationDTO
 from fastapi.middleware.cors import CORSMiddleware
 from uuid import UUID
+from pydantic import ValidationError
 import uvicorn
 from metier.usager_metier import (
     creer_usager, 
@@ -170,6 +171,51 @@ def read_item(nom: str, current_user: Annotated[UsagerDTO, Depends(get_current_a
     except ValueError as e:
         raise HTTPException(status_code=404, detail=str(e))
 
+# Consulter les informations de l'usager connecté
+@app.get("/usagers/moi")
+def get_mon_profil(current_user: Annotated[UsagerDTO, Depends(get_current_user)]):
+
+    return current_user.model_dump(exclude={"mot_de_passe"})
+
+# Modifier les informations de l'usager connecté
+@app.put("/usagers/moi")
+def modifier_mon_profil(
+    profil: ModifierProfilDTO,
+    current_user: Annotated[UsagerDTO, Depends(get_current_user)]
+):
+    try:
+
+        # Conserver le mot de passe actuel si aucun nouveau n'est fourni
+        mot_de_passe = current_user.mot_de_passe
+
+        if profil.mot_de_passe is not None and profil.mot_de_passe != "":
+            mot_de_passe = profil.mot_de_passe
+
+        # Conserver l'identité et le rôle de l'usager connecté
+        usager = UsagerDTO(
+            id_usager=current_user.id_usager,
+            prenom=profil.prenom.strip(),
+            nom=profil.nom.strip(),
+            adresse=profil.adresse.strip(),
+            mobile=profil.mobile,
+            username=current_user.username,
+            mot_de_passe=mot_de_passe,
+            admin=current_user.admin
+        )
+
+        # Réutilisation de la fonction métier existante
+        usager_modifie = modifier_usager(usager)
+
+        return usager_modifie.model_dump(exclude={"mot_de_passe"})
+
+    except ValidationError as e:
+        raise HTTPException(
+            status_code=422,
+            detail=e.errors(include_input=False, include_context=False)
+        )
+
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
 
 # Get Usager par ID
 @app.get("/usagers/{id_usager}")

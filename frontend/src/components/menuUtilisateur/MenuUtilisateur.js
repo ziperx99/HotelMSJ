@@ -3,9 +3,10 @@ import logo from "../../assets/MJSHotelLogo.png";
 import "./menuUtilisateur.css";
 
 const liens = [
+    { chemin: "/interfaceUtilisateur", libelle: "Accueil" },
     { chemin: "/creerReservationUtilisateur", libelle: "Créer une réservation" },
-    { chemin: "/rechercherReservationUtilisateur", libelle: "Rechercher une réservation" },
-    { chemin: "/", libelle: "Informations personnelles" },
+    { chemin: "/rechercherReservationUtilisateur", libelle: "Mes réservations" },
+    { chemin: "/informationsPersonnelles", libelle: "Informations personnelles" },
 ];
 
 const styleNavigation = {
@@ -42,12 +43,13 @@ const styleLien = ({ isActive }) => ({
 const Menu = () => {
     const deconnecter = () => {
         localStorage.removeItem("AUTH_TOKEN");
+        localStorage.removeItem("ADMIN");
     };
 
     return (
         <div className="site-gestion">
             <header className="entete-site">
-                <Link to="/gestion" aria-label="Accueil de gestion">
+                <Link to="/interfaceUtilisateur" aria-label="Accueil utilisateur">
                     <img src={logo} alt="Hotel MJS" className="logo-site"/>
                 </Link>
             </header>
