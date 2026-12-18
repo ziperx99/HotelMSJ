@@ -20,7 +20,9 @@ class TestRechercherUsagerParNom(unittest.TestCase):
                 nom = nom_test,
                 adresse = "123 rue Test",
                 mobile = "514-555-1234",
-                mot_de_passe = "test123"
+                username="test_" + uuid4().hex[:10],
+                admin=False,
+                mot_de_passe= "test123"
             )
 
             session.add(usager)

@@ -37,7 +37,9 @@ class TestRechercherReservation(unittest.TestCase):
                 nom = "TestNom",
                 adresse = "123 rue Test",
                 mobile = "514-555-9999",
-                mot_de_passe = "test123"
+                username="test_" + uuid4().hex[:10],
+                admin=False,
+                mot_de_passe= "test123"
             )
 
             typeChambre = TypeChambre(
@@ -119,7 +121,9 @@ class TestRechercherReservation(unittest.TestCase):
                 nom = "TestNom",
                 adresse = "123 rue Test",
                 mobile = "514-555-9999",
-                mot_de_passe = "test123"
+                username="test_" + uuid4().hex[:10],
+                admin=False,
+                mot_de_passe= "test123"
             )
 
             typeChambre = TypeChambre(
@@ -200,7 +204,9 @@ class TestRechercherReservation(unittest.TestCase):
                 nom = "TestNom",
                 adresse = "123 rue Test",
                 mobile = "514-555-9999",
-                mot_de_passe = "test123"
+                username="test_" + uuid4().hex[:10],
+                admin=False,
+                mot_de_passe= "test123"
             )
 
             typeChambre = TypeChambre(
@@ -282,7 +288,9 @@ class TestRechercherReservation(unittest.TestCase):
                 nom = "NomTest",
                 adresse = "123 rue Test",
                 mobile = "514-555-9999",
-                mot_de_passe = "test123"
+                username="test_" + uuid4().hex[:10],
+                admin=False,
+                mot_de_passe= "test123"
             )
 
             typeChambre = TypeChambre(
@@ -364,7 +372,9 @@ class TestRechercherReservation(unittest.TestCase):
                 nom = "NomTest",
                 adresse = "123 rue Test",
                 mobile = "514-555-9999",
-                mot_de_passe = "test123"
+                username="test_" + uuid4().hex[:10],
+                admin=False,
+                mot_de_passe= "test123"
             )
 
             typeChambre = TypeChambre(
@@ -445,7 +455,9 @@ class TestRechercherReservation(unittest.TestCase):
                 nom = "NomTest",
                 adresse = "123 rue Test",
                 mobile = "514-555-9999",
-                mot_de_passe = "test123"
+                username="test_" + uuid4().hex[:10],
+                admin=False,
+                mot_de_passe= "test123"
             )
 
             typeChambre = TypeChambre(
