@@ -56,7 +56,7 @@ class ChambreDTO(BaseModel):
         # Si le numéro n'est pas nul, on retourne la valeur que pydantic puisse continuer ses autres validations
         return valeur
 
-    @field_validator("numero_chambre", mode="before")
+    @field_validator("numero_chambre", mode="after")
     @classmethod
     def verifier_numero_chambre(cls, valeur):
         if valeur < 0 or valeur > 2147483647:
