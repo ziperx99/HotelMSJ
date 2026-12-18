@@ -1,7 +1,7 @@
 import { useState } from "react";
 import instance from "../../axiosConfig";
 
-const ModifierUsager = ({ usager, onEnregistrer, onAnnuler }) => {
+const ModifierUsager = ({usager, profilPersonnel = false, onEnregistrer, onAnnuler}) => {
     const [prenom, setPrenom] = useState(usager.prenom);
     const [nom, setNom] = useState(usager.nom);
     const [adresse, setAdresse] = useState(usager.adresse);
@@ -15,22 +15,39 @@ const ModifierUsager = ({ usager, onEnregistrer, onAnnuler }) => {
         setFeedbackFormulaire("");
         setEnregistrement(true);
 
+        // Informations communes aux deux formulaires
         const usagerModifie = {
-            id_usager: usager.id_usager,
             prenom: prenom.trim(),
             nom: nom.trim(),
             adresse: adresse.trim(),
             mobile: mobile.trim(),
-
-            // Garder le mot de passe actuel si aucun nouveau n'est saisi.
-            mot_de_passe: motDePasse === ""
-                ? usager.mot_de_passe
-                : motDePasse
+            mot_de_passe: motDePasse === "" ? null : motDePasse
         };
 
+        // Informations supplémentaires pour la gestion administrative
+        if (!profilPersonnel) {
+            usagerModifie.id_usager = usager.id_usager;
+            usagerModifie.username = usager.username;
+            usagerModifie.admin = usager.admin;
+
+            if (motDePasse === "") {
+                usagerModifie.mot_de_passe = usager.mot_de_passe;
+            }
+        }
+
         try {
-            const response = await instance.post("/modifierUsager", usagerModifie);
+            let response;
+
+            // Modification des informations personnelles du client
+            if (profilPersonnel) {
+                response = await instance.put("/usagers/moi", usagerModifie);
+            } else {
+                // Modification d'un usager par un administrateur
+                response = await instance.post("/modifierUsager", usagerModifie);
+            }
+
             onEnregistrer(response.data);
+
         } catch (error) {
             const detail = error.response?.data?.detail;
             let messageErreur = "Impossible de modifier cet usager.";
@@ -55,7 +72,11 @@ const ModifierUsager = ({ usager, onEnregistrer, onAnnuler }) => {
     return (
         <>
             <div className="header-fonct">
-                <h2>Modifier un usager</h2>
+                <h2>
+                    {profilPersonnel
+                        ? "Modifier mes informations"
+                        : "Modifier un usager"}
+                </h2>
             </div>
             <div className="form-fonct">
                 <form onSubmit={modifierUsager}>

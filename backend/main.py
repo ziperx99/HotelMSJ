@@ -4,11 +4,12 @@ from fastapi import FastAPI, HTTPException, Depends, status
 from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
 from metier.chambre_metier import ChambreDTO, TypeChambreDTO, creer_chambre, get_chambre_par_numero, modifier_chambre, supprimer_chambre, creer_type_chambre, rechercher_type_chambre, modifier_type_chambre, supprimer_type_chambre
 from DTO.chambre_dto import TypeChambreDTO
-from DTO.usager_dto import UsagerDTO
+from DTO.usager_dto import UsagerDTO, ModifierProfilDTO
 from DTO.rechercher_reservation_dto import RechercherReservationDTO
 from DTO.creer_reservation_dto import CreerReservationDTO
 from fastapi.middleware.cors import CORSMiddleware
 from uuid import UUID
+from pydantic import ValidationError
 import uvicorn
 from metier.usager_metier import (
     creer_usager, 
@@ -69,21 +70,31 @@ async def get_current_user(token: Annotated[str, Depends(oauth2_scheme)]):
             headers={"WWW-Authenticate": "Bearer"}
         )
     
-     
+# Vérification que l'usager connecté est un administrateur
+async def get_current_admin(
+    current_user: Annotated[UsagerDTO, Depends(get_current_user)]
+):
+    if not current_user.admin:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Vous devez être administrateur pour effectuer cette opération."
+        )
+
+    return current_user
 
 # -------------- SECTION CHAMBRE ----------------
 
 # Créer Chambre
 @app.post("/creerChambre")
-def read_item(chambre: ChambreDTO, current_user: Annotated[UsagerDTO, Depends(get_current_user)]):
+def read_item(chambre: ChambreDTO, current_user: Annotated[UsagerDTO, Depends(get_current_admin)]):
     try:
         return creer_chambre(chambre)
     except ValueError as e:
-        return HTTPException(status_code=404, detail=str(e))
+        raise HTTPException(status_code=400, detail=str(e))
 
 # Get Chambre par numéro
 @app.get("/chambres/{no_chambre}")
-def read_item(no_chambre: int, current_user: Annotated[UsagerDTO, Depends(get_current_user)]):
+def read_item(no_chambre: int, current_user: Annotated[UsagerDTO, Depends(get_current_admin)]):
     try:
         chambre = get_chambre_par_numero(no_chambre)
         if chambre is None:
@@ -94,7 +105,7 @@ def read_item(no_chambre: int, current_user: Annotated[UsagerDTO, Depends(get_cu
 
 # Modifier Chambre
 @app.post("/modifierChambre")
-def read_item(chambre: ChambreDTO, current_user: Annotated[UsagerDTO, Depends(get_current_user)]):
+def read_item(chambre: ChambreDTO, current_user: Annotated[UsagerDTO, Depends(get_current_admin)]):
     try:
         return modifier_chambre(chambre)
     except ValueError as e:
@@ -102,68 +113,113 @@ def read_item(chambre: ChambreDTO, current_user: Annotated[UsagerDTO, Depends(ge
 
 # Supprimer Chambre
 @app.delete("/supprimerChambre/{id_chambre}")
-def read_item(id_chambre: UUID, current_user: Annotated[UsagerDTO, Depends(get_current_user)]):
+def read_item(id_chambre: UUID, current_user: Annotated[UsagerDTO, Depends(get_current_admin)]):
     try:
         return supprimer_chambre(id_chambre)
     except ValueError as e:
-        return HTTPException(status_code=404, detail=str(e))
+        raise HTTPException(status_code=404, detail=str(e))
 
 # Créer Type Chambre
 @app.post("/creerTypeChambre")
-def read_item(type: TypeChambreDTO, current_user: Annotated[UsagerDTO, Depends(get_current_user)]):
+def read_item(type: TypeChambreDTO, current_user: Annotated[UsagerDTO, Depends(get_current_admin)]):
     try:
         return creer_type_chambre(type)
     except ValueError as e:
-        return HTTPException(status_code=404, detail=str(e))
+        raise HTTPException(status_code=400, detail=str(e))
 
 # Rechercher Type Chambre
 @app.get("/rechercherTypeChambre/{id_type_chambre}")
-def read_item(id_type_chambre: UUID, current_user: Annotated[UsagerDTO, Depends(get_current_user)]):
+def read_item(id_type_chambre: UUID, current_user: Annotated[UsagerDTO, Depends(get_current_admin)]):
     try:
         return rechercher_type_chambre(id_type_chambre)
     except ValueError as e:
-            return HTTPException(status_code=404, detail=str(e))
+            raise HTTPException(status_code=404, detail=str(e))
 
 # Modifier Type Chambre
 @app.post("/modifierTypeChambre")
-def read_item(type_chambre: TypeChambreDTO, current_user: Annotated[UsagerDTO, Depends(get_current_user)]):
+def read_item(type_chambre: TypeChambreDTO, current_user: Annotated[UsagerDTO, Depends(get_current_admin)]):
     try:
         return modifier_type_chambre(type_chambre)
     except ValueError as e:
-            return HTTPException(status_code=404, detail=str(e))
+            raise HTTPException(status_code=404, detail=str(e))
 
 # Supprimer Type Chambre
 @app.delete("/supprimerTypeChambre")
-def read_item(id_type_chambre: UUID, current_user: Annotated[UsagerDTO, Depends(get_current_user)]):
+def read_item(id_type_chambre: UUID, current_user: Annotated[UsagerDTO, Depends(get_current_admin)]):
     try: 
         return supprimer_type_chambre(id_type_chambre)
     except ValueError as e:
-        return HTTPException(status_code=404, detail=str(e))
+        raise HTTPException(status_code=404, detail=str(e))
 
     
 # -------------- SECTION USAGER ----------------
     
 # Créer Usager
 @app.post("/creerUsager")
-def read_item(usager: UsagerDTO, current_user: Annotated[UsagerDTO, Depends(get_current_user)]):
+def read_item(usager: UsagerDTO, current_user: Annotated[UsagerDTO, Depends(get_current_admin)]):
     try:
         return creer_usager(usager)
     except ValueError as e:
-        return HTTPException(status_code=404, detail=str(e))
+        raise HTTPException(status_code=400, detail=str(e))
 
 
 # Get Usager par Nom
 @app.get("/usagers/nom/{nom}")
-def read_item(nom: str, current_user: Annotated[UsagerDTO, Depends(get_current_user)]):
+def read_item(nom: str, current_user: Annotated[UsagerDTO, Depends(get_current_admin)]):
     try:
         return get_usager_par_nom(nom)
     except ValueError as e:
         raise HTTPException(status_code=404, detail=str(e))
 
+# Consulter les informations de l'usager connecté
+@app.get("/usagers/moi")
+def get_mon_profil(current_user: Annotated[UsagerDTO, Depends(get_current_user)]):
+
+    return current_user.model_dump(exclude={"mot_de_passe"})
+
+# Modifier les informations de l'usager connecté
+@app.put("/usagers/moi")
+def modifier_mon_profil(
+    profil: ModifierProfilDTO,
+    current_user: Annotated[UsagerDTO, Depends(get_current_user)]
+):
+    try:
+
+        # Conserver le mot de passe actuel si aucun nouveau n'est fourni
+        mot_de_passe = current_user.mot_de_passe
+
+        if profil.mot_de_passe is not None and profil.mot_de_passe != "":
+            mot_de_passe = profil.mot_de_passe
+
+        # Conserver l'identité et le rôle de l'usager connecté
+        usager = UsagerDTO(
+            id_usager=current_user.id_usager,
+            prenom=profil.prenom.strip(),
+            nom=profil.nom.strip(),
+            adresse=profil.adresse.strip(),
+            mobile=profil.mobile,
+            username=current_user.username,
+            mot_de_passe=mot_de_passe,
+            admin=current_user.admin
+        )
+
+        # Réutilisation de la fonction métier existante
+        usager_modifie = modifier_usager(usager)
+
+        return usager_modifie.model_dump(exclude={"mot_de_passe"})
+
+    except ValidationError as e:
+        raise HTTPException(
+            status_code=422,
+            detail=e.errors(include_input=False, include_context=False)
+        )
+
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
 
 # Get Usager par ID
 @app.get("/usagers/{id_usager}")
-def read_item(id_usager: UUID, current_user: Annotated[UsagerDTO, Depends(get_current_user)]):
+def read_item(id_usager: UUID, current_user: Annotated[UsagerDTO, Depends(get_current_admin)]):
     try:
         return get_usager_par_id(id_usager)
     except ValueError as e:
@@ -172,7 +228,7 @@ def read_item(id_usager: UUID, current_user: Annotated[UsagerDTO, Depends(get_cu
 
 # Get Usager par téléphone
 @app.get("/usagers/mobile/{mobile}")
-def rechercher_usager_par_mobile(mobile: str, current_user: Annotated[UsagerDTO, Depends(get_current_user)]):
+def rechercher_usager_par_mobile(mobile: str, current_user: Annotated[UsagerDTO, Depends(get_current_admin)]):
     try:
         return get_usager_par_mobile(mobile)
     except ValueError as e:
@@ -181,7 +237,7 @@ def rechercher_usager_par_mobile(mobile: str, current_user: Annotated[UsagerDTO,
 
 # Modifier Usager
 @app.post("/modifierUsager")
-def read_item(usager: UsagerDTO, current_user: Annotated[UsagerDTO, Depends(get_current_user)]):
+def read_item(usager: UsagerDTO, current_user: Annotated[UsagerDTO, Depends(get_current_admin)]):
     try:
         return modifier_usager(usager)
     except ValueError as e:
@@ -190,11 +246,11 @@ def read_item(usager: UsagerDTO, current_user: Annotated[UsagerDTO, Depends(get_
 
 # Supprimer Usager
 @app.delete("/supprimerUsager/{id_usager}")
-def read_item(id_usager: UUID, current_user: Annotated[UsagerDTO, Depends(get_current_user)]):
+def read_item(id_usager: UUID, current_user: Annotated[UsagerDTO, Depends(get_current_admin)]):
     try:
         return supprimer_usager(id_usager)
     except ValueError as e:
-        return HTTPException(status_code=404, detail=str(e))
+        raise HTTPException(status_code=404, detail=str(e))
 
 
 # -------------- SECTION RÉSERVATION ----------------
@@ -202,32 +258,52 @@ def read_item(id_usager: UUID, current_user: Annotated[UsagerDTO, Depends(get_cu
 # Créer Réservation
 @app.post("/creerReservation")
 def creer_reservation_api(reservation: CreerReservationDTO, current_user: Annotated[UsagerDTO, Depends(get_current_user)]):
-     try:
-          return creer_reservation(reservation)
-     except ValueError as e:
-          raise HTTPException(status_code=400, detail=str(e))
+    try:
+        # Un client peut seulement créer une réservation pour lui-même
+        if not current_user.admin:
+            reservation.id_usager = current_user.id_usager
+
+        return creer_reservation(reservation)
+
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
 
 # Rechercher Réservation
 @app.post("/rechercherReservation")
 def rechercher_reservation_api(critere: RechercherReservationDTO, current_user: Annotated[UsagerDTO, Depends(get_current_user)]):
-     try:
-          return rechercher_reservation(critere)
-     except ValueError as e:
-             raise HTTPException(status_code=404, detail=str(e))
+    try:
+        # Un client peut seulement rechercher ses propres réservations
+        if not current_user.admin:
+            critere.id_usager = current_user.id_usager
+
+        return rechercher_reservation(critere)
+
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
 
 # Modifier Réservation
 @app.post("/modifierReservation")
 def modifier_reservation_api(reservation: ReservationDTO, current_user: Annotated[UsagerDTO, Depends(get_current_user)]):
-     try:
-          modifier_reservation(reservation)
+    try:
+        # Déterminer si une vérification du propriétaire est nécessaire
+        id_client = None
 
-          return {"message": "Réservation modifiée avec succès."}
-     except ValueError as e:
-          raise HTTPException(status_code=404, detail=str(e))
+        if not current_user.admin:
+            id_client = current_user.id_usager
+
+        modifier_reservation(reservation, id_client)
+
+        return {"message": "Réservation modifiée avec succès."}
+
+    except PermissionError as e:
+        raise HTTPException(status_code=403, detail=str(e))
+
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
      
 # Supprimer Réservation
 @app.delete("/supprimerReservation/{id_reservation}")
-def supprimer_reservation_api(id_reservation: UUID, current_user: Annotated[UsagerDTO, Depends(get_current_user)]):
+def supprimer_reservation_api(id_reservation: UUID, current_user: Annotated[UsagerDTO, Depends(get_current_admin)]):
      try:
           supprimer_reservation(id_reservation)
           return{"message": "Réservation supprimée avec succès."}

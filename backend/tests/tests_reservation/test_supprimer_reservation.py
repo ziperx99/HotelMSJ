@@ -34,7 +34,9 @@ class TestSupprimerReservation(unittest.TestCase):
                 nom = "TestNom",
                 adresse = "123 rue Test",
                 mobile = "514-555-9999",
-                mot_de_passe = "test123"
+                username="test_" + uuid4().hex[:10],
+                admin=False,
+                mot_de_passe= "test123"
             )
 
             typeChambre = TypeChambre(
@@ -64,7 +66,7 @@ class TestSupprimerReservation(unittest.TestCase):
                     id_reservation = uuid4(),
                     date_debut_reservation = datetime(2034, 9, 11),
                     date_fin_reservation = datetime(2034, 10, 30),
-                    prix_jour = 350,
+                    prix_jour = 250,
                     info_reservation = "Test création de réservation",
                     usager = usagerDB,
                     chambre = chambreDB

@@ -30,6 +30,8 @@ class TestModifierUsager(unittest.TestCase):
             nom="TestNom",
             adresse="123 rue Test",
             mobile="514-555-9999",
+            username="test_" + uuid4().hex[:10],
+            admin=False,
             mot_de_passe="test123"
         )
 
@@ -42,6 +44,8 @@ class TestModifierUsager(unittest.TestCase):
             nom="NouveauNom",
             adresse="456 rue Test",
             mobile="514-555-1111",
+            username="test_" + uuid4().hex[:10],
+            admin=False,
             mot_de_passe="nouveau123"
         )
 
@@ -96,6 +100,8 @@ class TestModifierUsager(unittest.TestCase):
             nom="TestNom",
             adresse="123 rue Test",
             mobile="514-555-9999",
+            username="test_" + uuid4().hex[:10],
+            admin=False,
             mot_de_passe="test123"
         )
 
@@ -111,6 +117,8 @@ class TestModifierUsager(unittest.TestCase):
             nom="TestNom",
             adresse="123 rue Test",
             mobile="514-555-9999",
+            username="test_" + uuid4().hex[:10],
+            admin=False,
             mot_de_passe="test123"
         )
 
@@ -126,6 +134,8 @@ class TestModifierUsager(unittest.TestCase):
             nom="",
             adresse="123 rue Test",
             mobile="514-555-9999",
+            username="test_" + uuid4().hex[:10],
+            admin=False,
             mot_de_passe="test123"
         )
 
@@ -141,6 +151,8 @@ class TestModifierUsager(unittest.TestCase):
             nom="TestNom",
             adresse="",
             mobile="514-555-9999",
+            username="test_" + uuid4().hex[:10],
+            admin=False,
             mot_de_passe="test123"
         )
 
@@ -156,6 +168,8 @@ class TestModifierUsager(unittest.TestCase):
             nom="TestNom",
             adresse="123 rue Test",
             mobile="",
+            username="test_" + uuid4().hex[:10],
+            admin=False,
             mot_de_passe="test123"
         )
 
@@ -171,6 +185,8 @@ class TestModifierUsager(unittest.TestCase):
             nom="TestNom",
             adresse="123 rue Test",
             mobile="514-555-9999",
+            username="test_" + uuid4().hex[:10],
+            admin=False,
             mot_de_passe=""
         )
 
@@ -186,6 +202,8 @@ class TestModifierUsager(unittest.TestCase):
             nom="TestNom",
             adresse="123 rue Test",
             mobile="514-555-9999",
+            username="test_" + uuid4().hex[:10],
+            admin=False,
             mot_de_passe="test123"
         )
 

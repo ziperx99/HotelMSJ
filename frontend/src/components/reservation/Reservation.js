@@ -1,7 +1,7 @@
 import { useState } from "react";
 import instance from "../../axiosConfig";
 
-function Reservation({ reservation }) {
+function Reservation({ reservation, onModification }) {
   const estAdmin = localStorage.getItem("ADMIN") === "true";
   const token = localStorage.getItem("AUTH_TOKEN");
   const idUsagerConnecte = token?.split(" ")[1];
@@ -56,13 +56,15 @@ function Reservation({ reservation }) {
         }
 
         try {
-            const response = await instance.post("/modifierReservation", modificationReservation);
-            setfeedbackFormulaire("Réservation modifiée avec succès!\n Veuillez relancer la recherche pour voir les nouvelles données.")
+            await instance.post("/modifierReservation", modificationReservation);
+
+            // Rafraîchissement des réservations après la modification
+            await onModification();
+
+            setfeedbackFormulaire("Réservation modifiée avec succès!");
             setErreur(false);
-
-
-            
             setModeEdition(false);
+
         } catch (error) {
             console.log(error);
 

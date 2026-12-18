@@ -45,6 +45,7 @@ const styleLien = ({ isActive }) => ({
 const Menu = () => {
     const deconnecter = () => {
         localStorage.removeItem("AUTH_TOKEN");
+        localStorage.removeItem("ADMIN");
     };
 
     return (
