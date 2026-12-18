@@ -126,7 +126,10 @@ const RechercheReservationUtilisateur = () => {
             )}    
             
             {reservations !== undefined && (
-                <ListeReservation reservations={reservations} />
+                <ListeReservation
+                    reservations={reservations}
+                    onModification={rechercherReservations}
+                />
             )}
         </>
     );
